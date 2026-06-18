@@ -506,10 +506,49 @@ export default function App() {
         </div>
       </section>
 
+      {/* HOW TO USE */}
+      <section className="howto-section">
+        <div className="section-header">
+          <div className="section-badge">CHAPTER 2</div>
+          <h2 className="section-title">HOW TO USE</h2>
+          <p className="section-subtitle">Field-tested instructions for maximum jeet repulsion.</p>
+        </div>
+        <div className="howto-steps">
+          <div className="howto-step">
+            <div className="howto-num">01</div>
+            <div className="howto-content">
+              <h3 className="howto-title">BUY &amp; HOLD</h3>
+              <p className="howto-desc">Acquire a large stack of $DEODRANT and keep it in your wallet at all times. Do not sell. Jeets can smell weakness.</p>
+            </div>
+          </div>
+          <div className="howto-step">
+            <div className="howto-num">02</div>
+            <div className="howto-content">
+              <h3 className="howto-title">DETECT THE JEET</h3>
+              <p className="howto-desc">Watch for signs: unsolicited DMs, "wen moon sarr?", promises of 10,000x returns, or the faint odour of cow dung on your timeline.</p>
+            </div>
+          </div>
+          <div className="howto-step">
+            <div className="howto-num">03</div>
+            <div className="howto-content">
+              <h3 className="howto-title">AIM &amp; SPRAY</h3>
+              <p className="howto-desc">Point your digital wallet directly at the offending jeet or jihadist. The presence of DEODRANT alone will cause them to flee. For cow-poo empowered targets, a direct spray will result in complete dissolution.</p>
+            </div>
+          </div>
+          <div className="howto-step">
+            <div className="howto-num">04</div>
+            <div className="howto-content">
+              <h3 className="howto-title">ENJOY CLEAN PORTFOLIO</h3>
+              <p className="howto-desc">Breathe easy. Your bags are now jeet-free, fresh-scented, and protected by the divine fury of Lord Shiva (the test rat).</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* SERVICES SECTION */}
       <section id="services" className="services-section">
         <div className="section-header">
-          <div className="section-badge">CHAPTER 2</div>
+          <div className="section-badge">CHAPTER 3</div>
           <h2 className="section-title">OUR SACRED SERVICES</h2>
           <p className="section-subtitle">
             Powered by blockchain magic and questionable life choices.
@@ -551,45 +590,6 @@ export default function App() {
             </div>
             </div>
           ))}
-        </div>
-      </section>
-
-      {/* HOW TO USE */}
-      <section className="howto-section">
-        <div className="section-header">
-          <div className="section-badge">CHAPTER 3</div>
-          <h2 className="section-title">HOW TO USE</h2>
-          <p className="section-subtitle">Field-tested instructions for maximum jeet repulsion.</p>
-        </div>
-        <div className="howto-steps">
-          <div className="howto-step">
-            <div className="howto-num">01</div>
-            <div className="howto-content">
-              <h3 className="howto-title">BUY &amp; HOLD</h3>
-              <p className="howto-desc">Acquire a large stack of $DEODRANT and keep it in your wallet at all times. Do not sell. Jeets can smell weakness.</p>
-            </div>
-          </div>
-          <div className="howto-step">
-            <div className="howto-num">02</div>
-            <div className="howto-content">
-              <h3 className="howto-title">DETECT THE JEET</h3>
-              <p className="howto-desc">Watch for signs: unsolicited DMs, "wen moon sarr?", promises of 10,000x returns, or the faint odour of cow dung on your timeline.</p>
-            </div>
-          </div>
-          <div className="howto-step">
-            <div className="howto-num">03</div>
-            <div className="howto-content">
-              <h3 className="howto-title">AIM &amp; SPRAY</h3>
-              <p className="howto-desc">Point your digital wallet directly at the offending jeet or jihadist. The presence of DEODRANT alone will cause them to flee. For cow-poo empowered targets, a direct spray will result in complete dissolution.</p>
-            </div>
-          </div>
-          <div className="howto-step">
-            <div className="howto-num">04</div>
-            <div className="howto-content">
-              <h3 className="howto-title">ENJOY CLEAN PORTFOLIO</h3>
-              <p className="howto-desc">Breathe easy. Your bags are now jeet-free, fresh-scented, and protected by the divine fury of Lord Shiva (the test rat).</p>
-            </div>
-          </div>
         </div>
       </section>
 
