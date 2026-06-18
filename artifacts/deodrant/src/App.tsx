@@ -618,6 +618,16 @@ export default function App() {
                   <img src="/robots-callcentre.png" alt="" className="card-inline-img" />
                 </div>
               )}
+              {svc.id === 3 && (
+                <div className="card-inline-img-wrap">
+                  <img src="/ai-callcentre.png" alt="" className="card-inline-img" />
+                </div>
+              )}
+              {svc.id === 4 && (
+                <div className="card-inline-img-wrap">
+                  <img src="/trading-bot.png" alt="" className="card-inline-img" />
+                </div>
+              )}
               <button className="card-btn">ACTIVATE NOW</button>
               <div className="card-corner-fold" />
             </div>
