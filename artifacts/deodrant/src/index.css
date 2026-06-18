@@ -1984,6 +1984,14 @@ body {
    SPRAY CAN MOBILE MENU
    =========================== */
 
+/* Hide Replit badge */
+[data-replit-badge], #replit-badge, .replit-badge, iframe[src*="replit"] {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
 /* Hide spray can on desktop, show desktop nav */
 .spray-can-wrap {
   display: none;
