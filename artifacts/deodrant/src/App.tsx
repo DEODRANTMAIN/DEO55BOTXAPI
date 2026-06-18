@@ -545,6 +545,34 @@ export default function App() {
         </div>
       </section>
 
+      {/* WALL OF POOP */}
+      <section className="poop-section">
+        <div className="section-header">
+          <div className="section-badge" style={{ background: "#8B4513" }}>LIVE FEED</div>
+          <h2 className="section-title" style={{ textShadow: "4px 4px 0 #8B4513" }}>
+            💩 WALL OF POOP 💩
+          </h2>
+          <p className="section-subtitle">Jeets attempting to buy $DEODRANT — rejected in real time.</p>
+        </div>
+
+        <div className="poop-feed">
+          {poopEntries.map((entry, idx) => (
+            <div key={entry.id} className={`poop-entry ${idx === 0 ? "poop-entry--new" : ""}`}>
+              <div className="poop-icon">💩</div>
+              <div className="poop-body">
+                <span className="poop-name">{entry.name}</span>
+                <span className="poop-tried"> tried to buy $DEODRANT —</span>
+                <span className="poop-reason"> {entry.reason}</span>
+              </div>
+              <div className="poop-right">
+                <span className="poop-rejected">🛡️ REJECTED</span>
+                <span className="poop-time">{entry.time}</span>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
       {/* SERVICES SECTION */}
       <section id="services" className="services-section">
         <div className="section-header">
@@ -588,34 +616,6 @@ export default function App() {
               <button className="card-btn">ACTIVATE NOW</button>
               <div className="card-corner-fold" />
             </div>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* WALL OF POOP */}
-      <section className="poop-section">
-        <div className="section-header">
-          <div className="section-badge" style={{ background: "#8B4513" }}>LIVE FEED</div>
-          <h2 className="section-title" style={{ textShadow: "4px 4px 0 #8B4513" }}>
-            💩 WALL OF POOP 💩
-          </h2>
-          <p className="section-subtitle">Jeets attempting to buy $DEODRANT — rejected in real time.</p>
-        </div>
-
-        <div className="poop-feed">
-          {poopEntries.map((entry, idx) => (
-            <div key={entry.id} className={`poop-entry ${idx === 0 ? "poop-entry--new" : ""}`}>
-              <div className="poop-icon">💩</div>
-              <div className="poop-body">
-                <span className="poop-name">{entry.name}</span>
-                <span className="poop-tried"> tried to buy $DEODRANT —</span>
-                <span className="poop-reason"> {entry.reason}</span>
-              </div>
-              <div className="poop-right">
-                <span className="poop-rejected">🛡️ REJECTED</span>
-                <span className="poop-time">{entry.time}</span>
-              </div>
             </div>
           ))}
         </div>
