@@ -313,6 +313,13 @@ export default function App() {
 
           {/* Desktop links */}
           <div className="nav-links nav-links--desktop">
+            <div className="nav-dropdown">
+              <button className="nav-dropdown-trigger">GAMES ▾</button>
+              <div className="nav-dropdown-menu">
+                <a href="https://jeetwor.xyz" target="_blank" rel="noopener noreferrer">JEET WOR</a>
+                <a href="https://deodrant.fun" target="_blank" rel="noopener noreferrer">DEODRANT</a>
+              </div>
+            </div>
             <a href="#services">SERVICES</a>
             <a href="#token">TOKEN</a>
             <a href="https://x.com/DEODRANTSPRAY" target="_blank" rel="noopener noreferrer" className="nav-social" aria-label="Twitter/X">

@@ -145,7 +145,65 @@ body {
 .nav-links {
   display: flex;
   align-items: center;
-  gap: 2rem;
+  gap: 1.25rem;
+  margin-left: auto;
+}
+
+/* GAMES dropdown */
+.nav-dropdown {
+  position: relative;
+}
+
+.nav-dropdown-trigger {
+  font-family: var(--font-comic);
+  font-size: 1.2rem;
+  color: var(--comic-cream);
+  background: none;
+  border: none;
+  cursor: pointer;
+  letter-spacing: 0.08em;
+  padding: 0;
+  transition: color 0.15s;
+}
+
+.nav-dropdown-trigger:hover {
+  color: var(--comic-yellow);
+}
+
+.nav-dropdown-menu {
+  display: none;
+  position: absolute;
+  top: calc(100% + 0.75rem);
+  left: 0;
+  flex-direction: column;
+  min-width: 160px;
+  background: rgba(26, 16, 8, 0.97);
+  border: 3px solid var(--comic-yellow);
+  z-index: 100;
+}
+
+.nav-dropdown:hover .nav-dropdown-menu {
+  display: flex;
+}
+
+.nav-dropdown-menu a {
+  font-family: var(--font-comic);
+  font-size: 1.05rem;
+  color: var(--comic-cream);
+  text-decoration: none;
+  letter-spacing: 0.08em;
+  padding: 0.6rem 1rem;
+  border-bottom: 2px solid rgba(255,200,0,0.2);
+  transition: background 0.15s, color 0.15s;
+}
+
+.nav-dropdown-menu a:last-child {
+  border-bottom: none;
+}
+
+.nav-dropdown-menu a:hover {
+  background: var(--comic-yellow);
+  color: #1a1008;
 }
 
 .nav-links a {
