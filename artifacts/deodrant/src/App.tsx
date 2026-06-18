@@ -520,7 +520,7 @@ export default function App() {
           {services.map((svc, idx) => (
             <div key={svc.id} className="service-card-wrapper">
               {svc.id === 1 && (
-                <div className="card-above-label">FREE for $DEODRANT HOLDERS (COMING SOON)</div>
+                <div className="card-above-label">CHEAP SAAR for $DEODRANT HOLDERS (COMING SOON SARR)</div>
               )}
             <div
               className="service-card"
