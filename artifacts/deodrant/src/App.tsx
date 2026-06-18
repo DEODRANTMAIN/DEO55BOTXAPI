@@ -498,9 +498,9 @@ export default function App() {
           <div className="protect-badge">⚠ PUBLIC SERVICE ANNOUNCEMENT ⚠</div>
           <h2 className="protect-title">Protect your nation</h2>
           <div className="protect-body">
-            <p>Holding <strong>$DEODRANT</strong> is the first step to remigration.</p>
+            <p>Holding <strong>$DEODRANT</strong> is the first step to drive remigration.</p>
             <p>Jeets &amp; Jihadists alike cannot buy, hold or be anywhere near a strong holder of DEODRANT.</p>
-            <p>Protect your family and stack a large amount of DEODRANT in your digital wallet. Carry it at all times.</p>
+            <p>Protect your family and nation, stack a large amount of DEODRANT in your digital wallet. Carry it at all times.</p>
             <p>DEODRANT will also protect your entire portfolio from Jeets. They will sense the presence of DEODRANT and run away. If they&apos;re drunk on/empowered by cow poo, you can spray them and they will melt.</p>
           </div>
         </div>
