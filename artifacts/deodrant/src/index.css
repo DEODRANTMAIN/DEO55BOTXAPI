@@ -173,13 +173,24 @@ body {
 .nav-dropdown-menu {
   display: none;
   position: absolute;
-  top: calc(100% + 0.75rem);
+  top: 100%;
   left: 0;
   flex-direction: column;
   min-width: 160px;
   background: rgba(26, 16, 8, 0.97);
   border: 3px solid var(--comic-yellow);
   z-index: 100;
+  padding-top: 0.65rem;
+}
+
+/* Invisible bridge fills the gap between trigger and menu */
+.nav-dropdown-menu::before {
+  content: "";
+  position: absolute;
+  top: -0.65rem;
+  left: 0;
+  right: 0;
+  height: 0.65rem;
 }
 
 .nav-dropdown:hover .nav-dropdown-menu {
@@ -202,8 +213,8 @@ body {
 }
 
 .nav-dropdown-menu a:hover {
-  background: var(--comic-yellow);
-  color: #1a1008;
+  background: rgba(255, 200, 0, 0.15);
+  color: var(--comic-yellow);
 }
 
 .nav-links a {
