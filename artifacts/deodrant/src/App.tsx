@@ -216,7 +216,7 @@ const services = [
     title: "TRADING BOT",
     subtitle: "0.3% Profit. Always Winning.",
     description:
-      "Our revolutionary trading algorithm sells at exactly 0.3% profit every time saar. You will never lose saar. You will also never make BIG money saar. But you must ALWAYS be winning saar. Multiple times saar. Our accountant is still calculating how many times you've won saar. Many. So many wins saar.",
+      "Our revolutionary trading algorithm sells at exactly 0.3% profit every time Saar. You will never lose Saar. You will also never make BIG money Saar. But you must ALWAYS be winning Saar. Multiple times Saar. Our accountant is still calculating how many times you've won Saar. Many. So many wins Saar.",
     badge: "GUARANTEED WINS™",
     color: "#8B5CF6",
   },
