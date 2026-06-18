@@ -816,7 +816,6 @@ body {
 .howto-section .section-title {
   color: #ffffff;
   -webkit-text-stroke: 1px #ffffff;
-  text-shadow: 4px 4px 0 rgba(0,0,0,0.4);
 }
 
 .section-title {
