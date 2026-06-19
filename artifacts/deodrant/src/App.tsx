@@ -1,6 +1,20 @@
 import { useEffect, useRef, useState, useCallback } from "react";
 import "./index.css";
 
+// ── X Cleanup feature gate ──────────────────────────────────────────────────
+// Set to true once you have an X API key and the backend routes are wired up.
+const X_API_CONFIGURED = false;
+
+const X_CLEANUP_ITEMS = [
+  { id: "activity",    label: "All Activity" },
+  { id: "reposts",     label: "All Reposts" },
+  { id: "replies",     label: "All Replies" },
+  { id: "posts",       label: "All Posts / Quote Posts" },
+  { id: "likes",       label: "All Likes" },
+] as const;
+
+type CleanupItemId = typeof X_CLEANUP_ITEMS[number]["id"];
+
 const FIRST_NAMES = [
   "Aarav","Aadhya","Aadi","Aakash","Aanya","Aarohi","Aarush","Aarti","Abhay","Abhinav",
   "Aditya","Aditi","Advait","Advika","Agastya","Aisha","Ajay","Akanksha","Akash","Akhil",
@@ -231,6 +245,11 @@ export default function App() {
   const { count, flash, lastDelta } = useJeetometer();
   const poopEntries = useWallOfPoop();
   const [buyModalOpen, setBuyModalOpen] = useState(false);
+  const [xCleanupOpen, setXCleanupOpen] = useState(false);
+  const [xLoggedIn, setXLoggedIn] = useState(false);
+  const [xCleaning, setXCleaning] = useState(false);
+  const [xDone, setXDone] = useState(false);
+  const [xSelected, setXSelected] = useState<Set<CleanupItemId>>(new Set(X_CLEANUP_ITEMS.map(i => i.id)));
   const [copied, setCopied] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const sprayMenuRef = useRef<HTMLDivElement>(null);
@@ -631,7 +650,10 @@ export default function App() {
                   <img src="/trading-bot.png" alt="" className="card-inline-img" />
                 </div>
               )}
-              <button className="card-btn">ACTIVATE NOW</button>
+              <button
+                className="card-btn"
+                onClick={svc.id === 1 ? () => setXCleanupOpen(true) : undefined}
+              >ACTIVATE NOW</button>
               <div className="card-corner-fold" />
             </div>
             </div>
@@ -749,6 +771,73 @@ export default function App() {
               🚀 BUY ON PUMP.FUN
             </a>
             <p className="modal-disclaimer">Not financial advice. Shiva is not a licensed broker.</p>
+          </div>
+        </div>
+      )}
+
+      {/* X CLEANUP MODAL */}
+      {xCleanupOpen && (
+        <div className="modal-backdrop" onClick={() => { setXCleanupOpen(false); setXDone(false); setXCleaning(false); setXLoggedIn(false); }}>
+          <div className="modal-box xclean-modal" onClick={e => e.stopPropagation()}>
+            <button className="modal-close" onClick={() => { setXCleanupOpen(false); setXDone(false); setXCleaning(false); setXLoggedIn(false); }}>✕</button>
+
+            {!X_API_CONFIGURED && <div className="xclean-coming-soon">COMING SOON</div>}
+
+            <h2 className="modal-title xclean-title">🧹 CLEAN UP YOUR X</h2>
+            <p className="modal-subtitle">Hold 42,000+ $DEODRANT. Start fresh. Start clean.</p>
+
+            {!xLoggedIn ? (
+              <>
+                <p className="xclean-hint">Connect your X account to get started.</p>
+                <button
+                  className="xclean-login-btn"
+                  disabled={!X_API_CONFIGURED}
+                  onClick={() => X_API_CONFIGURED && setXLoggedIn(true)}
+                >
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.741l7.73-8.835L2.054 2.25H8.08l4.26 5.632 5.904-5.632zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                  {X_API_CONFIGURED ? "SIGN IN WITH X" : "SIGN IN WITH X (COMING SOON)"}
+                </button>
+              </>
+            ) : xDone ? (
+              <div className="xclean-done">
+                <div className="xclean-done-icon">✅</div>
+                <p className="xclean-done-text">YOUR X IS SPOTLESS, SAAR.</p>
+                <p className="modal-subtitle">Shiva is impressed. Jeets are confused.</p>
+              </div>
+            ) : (
+              <>
+                <p className="xclean-hint">Select what to obliterate:</p>
+                <div className="xclean-options">
+                  {X_CLEANUP_ITEMS.map(item => (
+                    <label key={item.id} className="xclean-option">
+                      <input
+                        type="checkbox"
+                        checked={xSelected.has(item.id)}
+                        onChange={() => {
+                          const next = new Set(xSelected);
+                          next.has(item.id) ? next.delete(item.id) : next.add(item.id);
+                          setXSelected(next);
+                        }}
+                      />
+                      <span>{item.label}</span>
+                    </label>
+                  ))}
+                </div>
+                <button
+                  className="xclean-go-btn"
+                  disabled={xCleaning || xSelected.size === 0}
+                  onClick={() => {
+                    setXCleaning(true);
+                    // TODO: call X API here with Array.from(xSelected)
+                    setTimeout(() => { setXCleaning(false); setXDone(true); }, 2500);
+                  }}
+                >
+                  {xCleaning ? "SCRUBBING… 🧹" : "START CLEANUP"}
+                </button>
+              </>
+            )}
+
+            <p className="modal-disclaimer">Requires 42,000+ $DEODRANT. Jeets pay 100× more.</p>
           </div>
         </div>
       )}

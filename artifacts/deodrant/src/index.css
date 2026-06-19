@@ -1990,6 +1990,146 @@ body {
    SPRAY CAN MOBILE MENU
    =========================== */
 
+/* ── X CLEANUP MODAL ────────────────────────────────────────────── */
+.xclean-modal {
+  max-width: 440px;
+  text-align: left;
+}
+
+.xclean-coming-soon {
+  position: absolute;
+  top: 1.4rem;
+  left: 50%;
+  transform: translateX(-50%) rotate(-2deg);
+  background: var(--comic-red);
+  color: #fff;
+  font-family: var(--font-comic);
+  font-size: 0.75rem;
+  letter-spacing: 0.15em;
+  padding: 0.25rem 1.2rem;
+  border: 2px solid var(--comic-black);
+  box-shadow: 3px 3px 0 var(--comic-black);
+  pointer-events: none;
+  z-index: 10;
+}
+
+.xclean-title {
+  margin-top: 2.5rem;
+}
+
+.xclean-hint {
+  font-family: var(--font-body);
+  color: var(--comic-cream);
+  font-size: 0.95rem;
+  margin: 1rem 0 0.75rem;
+}
+
+.xclean-login-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  justify-content: center;
+  width: 100%;
+  background: #000;
+  color: #fff;
+  border: 3px solid var(--comic-yellow);
+  font-family: var(--font-comic);
+  font-size: 1rem;
+  letter-spacing: 0.1em;
+  padding: 0.75rem 1.5rem;
+  cursor: pointer;
+  box-shadow: 4px 4px 0 var(--comic-black);
+  transition: transform 0.1s, box-shadow 0.1s;
+  margin-top: 0.5rem;
+}
+
+.xclean-login-btn:hover:not(:disabled) {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 var(--comic-black);
+}
+
+.xclean-login-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.xclean-options {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  margin-bottom: 1.25rem;
+}
+
+.xclean-option {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  font-family: var(--font-comic);
+  font-size: 1rem;
+  color: var(--comic-cream);
+  cursor: pointer;
+  padding: 0.5rem 0.75rem;
+  border: 2px solid rgba(255,224,51,0.25);
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.xclean-option:hover {
+  background: rgba(255,224,51,0.08);
+  border-color: var(--comic-yellow);
+}
+
+.xclean-option input[type="checkbox"] {
+  width: 1.1rem;
+  height: 1.1rem;
+  accent-color: var(--comic-yellow);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.xclean-go-btn {
+  width: 100%;
+  background: var(--comic-red);
+  color: #fff;
+  border: 3px solid var(--comic-black);
+  font-family: var(--font-comic);
+  font-size: 1.1rem;
+  letter-spacing: 0.1em;
+  padding: 0.85rem;
+  cursor: pointer;
+  box-shadow: 5px 5px 0 var(--comic-black);
+  transition: transform 0.1s, box-shadow 0.1s;
+}
+
+.xclean-go-btn:hover:not(:disabled) {
+  transform: translate(-3px, -3px);
+  box-shadow: 8px 8px 0 var(--comic-black);
+}
+
+.xclean-go-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.xclean-done {
+  text-align: center;
+  padding: 1.5rem 0;
+}
+
+.xclean-done-icon {
+  font-size: 3rem;
+  margin-bottom: 0.5rem;
+}
+
+.xclean-done-text {
+  font-family: var(--font-comic);
+  font-size: 1.4rem;
+  color: var(--comic-yellow);
+  text-shadow: 3px 3px 0 var(--comic-black);
+  letter-spacing: 0.08em;
+}
+
 /* Hide Replit badge */
 [data-replit-badge], #replit-badge, .replit-badge, iframe[src*="replit"] {
   display: none !important;
