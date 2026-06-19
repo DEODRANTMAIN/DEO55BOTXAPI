@@ -863,9 +863,6 @@ body {
   position: relative;
   display: flex;
   flex-direction: column;
-}
-
-.service-card-wrapper--labeled {
   padding-top: 1.8rem;
 }
 
