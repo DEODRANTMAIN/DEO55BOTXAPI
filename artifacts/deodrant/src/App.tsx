@@ -245,6 +245,7 @@ export default function App() {
   const { count, flash, lastDelta } = useJeetometer();
   const poopEntries = useWallOfPoop();
   const [buyModalOpen, setBuyModalOpen] = useState(false);
+  const [lightboxSrc, setLightboxSrc] = useState<string | null>(null);
   const [xCleanupOpen, setXCleanupOpen] = useState(false);
   const [xLoggedIn, setXLoggedIn] = useState(false);
   const [xCleaning, setXCleaning] = useState(false);
@@ -633,22 +634,22 @@ export default function App() {
                 ))}
               </div>
               {svc.id === 1 && (
-                <div className="card-inline-img-wrap card-inline-img-wrap--contain">
+                <div className="card-inline-img-wrap card-inline-img-wrap--contain card-inline-img-wrap--clickable" onClick={() => setLightboxSrc("/ganges-man.png")}>
                   <img src="/ganges-man.png" alt="" className="card-inline-img" />
                 </div>
               )}
               {svc.id === 2 && (
-                <div className="card-inline-img-wrap">
+                <div className="card-inline-img-wrap card-inline-img-wrap--clickable" onClick={() => setLightboxSrc("/robots-callcentre.png")}>
                   <img src="/robots-callcentre.png" alt="" className="card-inline-img" />
                 </div>
               )}
               {svc.id === 3 && (
-                <div className="card-inline-img-wrap">
+                <div className="card-inline-img-wrap card-inline-img-wrap--clickable" onClick={() => setLightboxSrc("/ai-callcentre.png")}>
                   <img src="/ai-callcentre.png" alt="" className="card-inline-img" />
                 </div>
               )}
               {svc.id === 4 && (
-                <div className="card-inline-img-wrap">
+                <div className="card-inline-img-wrap card-inline-img-wrap--clickable" onClick={() => setLightboxSrc("/trading-bot.png")}>
                   <img src="/trading-bot.png" alt="" className="card-inline-img" />
                 </div>
               )}
@@ -774,6 +775,14 @@ export default function App() {
             </a>
             <p className="modal-disclaimer">Not financial advice. Shiva is not a licensed broker.</p>
           </div>
+        </div>
+      )}
+
+      {/* LIGHTBOX */}
+      {lightboxSrc && (
+        <div className="lightbox-backdrop" onClick={() => setLightboxSrc(null)}>
+          <button className="lightbox-close" onClick={() => setLightboxSrc(null)}>✕</button>
+          <img src={lightboxSrc} alt="" className="lightbox-img" onClick={e => e.stopPropagation()} />
         </div>
       )}
 

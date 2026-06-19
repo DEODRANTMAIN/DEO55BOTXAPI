@@ -1990,6 +1990,57 @@ body {
    SPRAY CAN MOBILE MENU
    =========================== */
 
+/* ── LIGHTBOX ───────────────────────────────────────────────────── */
+.card-inline-img-wrap--clickable {
+  cursor: zoom-in;
+}
+
+.lightbox-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1100;
+  background: rgba(0, 0, 0, 0.92);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  animation: modal-fade-in 0.2s ease;
+  backdrop-filter: blur(4px);
+}
+
+.lightbox-img {
+  max-width: 92vw;
+  max-height: 88vh;
+  object-fit: contain;
+  border: 4px solid var(--comic-yellow);
+  box-shadow: 10px 10px 0 var(--comic-black);
+  animation: modal-slide-up 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.lightbox-close {
+  position: fixed;
+  top: 1.25rem;
+  right: 1.25rem;
+  background: var(--comic-red);
+  color: white;
+  border: 3px solid var(--comic-black);
+  font-family: var(--font-comic);
+  font-size: 1.1rem;
+  width: 2.5rem;
+  height: 2.5rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 3px 3px 0 var(--comic-black);
+  transition: transform 0.1s;
+  z-index: 1101;
+}
+
+.lightbox-close:hover {
+  transform: scale(1.1);
+}
+
 /* ── X CLEANUP MODAL ────────────────────────────────────────────── */
 .xclean-modal {
   max-width: 440px;
