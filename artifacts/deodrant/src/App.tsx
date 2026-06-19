@@ -806,7 +806,7 @@ export default function App() {
             {botStep === 1 && (
               <>
                 <h2 className="modal-title bot-modal-title">🤖 UNLOCK THE BOT</h2>
-                <p className="modal-subtitle">A local trading bot that runs on your machine. Your keys never leave your computer.</p>
+                <p className="modal-subtitle">Now everyone can have a bot that Jeets for retarded low IQ profit.</p>
                 <div className="bot-step-label">STEP 1 OF 2 — Your Wallet Address</div>
                 <input
                   className="bot-wallet-input"
