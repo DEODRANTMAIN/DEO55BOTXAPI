@@ -396,7 +396,7 @@ export default function App() {
         {/* HERO CONTENT */}
         <div className="hero-content">
           <div className="hero-text-side">
-            <p className="hero-remigration-text">REMIGRATION BEGINS WITH...</p>
+            <p className="hero-remigration-text">REMIGRATION BEGINS WHEN YOU BUY</p>
             <div className="issue-badge">ISSUE #1 • LIMITED EDITION • WHAT OUR WORLD NEEDS</div>
             <h1 className="hero-title">
               <span className="title-deodrant">DEODRANT</span>
