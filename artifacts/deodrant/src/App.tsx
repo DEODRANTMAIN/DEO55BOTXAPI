@@ -200,7 +200,7 @@ const services = [
     title: "CLEAN UP YOUR X",
     subtitle: "Fresh Scent. Fresh Scam.",
     description:
-      "HOLD 42,000+ $DEODRANT to prove you're worth helping. DEODRANT holders can quickly mass remove posts from their X when their authoritarian corrupt government comes to arrest them for expressing themselves.\n\nHOW?\n\nWe've stolen the tools of the jeets to create an AI that scrubs your X timeline until it sparkles like Garbage straight from the Ganges. (jeets must pay 100X what DEODRANT holders pay).",
+      "HOLD 420+ $DEODRANT to prove you're no Jeet. DEODRANT holders can quickly mass remove posts from their X, for when their authoritarian corrupt government looks to arrest them for expressing themselves.\n\nHOW?\n\nWe've cloned the practices of Jeets to create an AI that scrubs your X timeline until it sparkles like Garbage straight from the Ganges. 90% CHEAPER for DEODRANT COMPATIBLE/HUMANS.",
     badge: "FRESHNESS GUARANTEE",
     color: "#FF6B35",
   },
