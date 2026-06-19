@@ -593,7 +593,7 @@ export default function App() {
 
         <div className="services-grid">
           {services.map((svc, idx) => (
-            <div key={svc.id} className="service-card-wrapper">
+            <div key={svc.id} className={`service-card-wrapper${svc.id === 1 ? " service-card-wrapper--labeled" : ""}`}>
               {svc.id === 1 && (
                 <div className="card-above-label">CHEAP FOR $DEODRANT HOLDERS (COMING SOON)<br />very cheap price for you Saarr</div>
               )}
