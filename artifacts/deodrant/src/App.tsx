@@ -246,6 +246,12 @@ export default function App() {
   const poopEntries = useWallOfPoop();
   const [buyModalOpen, setBuyModalOpen] = useState(false);
   const [lightboxSrc, setLightboxSrc] = useState<string | null>(null);
+  const [botStep, setBotStep] = useState(0);
+  const [botWallet, setBotWallet] = useState('');
+  const [botPayOption, setBotPayOption] = useState<'burn' | 'lp' | null>(null);
+  const [botVerifying, setBotVerifying] = useState(false);
+  const [botVerified, setBotVerified] = useState(false);
+  const [botVerifyError, setBotVerifyError] = useState('');
   const [xCleanupOpen, setXCleanupOpen] = useState(false);
   const [xLoggedIn, setXLoggedIn] = useState(false);
   const [xCleaning, setXCleaning] = useState(false);
@@ -655,7 +661,11 @@ export default function App() {
               )}
               <button
                 className="card-btn"
-                onClick={svc.id === 1 ? () => setXCleanupOpen(true) : undefined}
+                onClick={
+                  svc.id === 1 ? () => setXCleanupOpen(true) :
+                  svc.id === 4 ? () => setBotStep(1) :
+                  undefined
+                }
               >ACTIVATE NOW</button>
               <div className="card-corner-fold" />
             </div>
@@ -783,6 +793,168 @@ export default function App() {
         <div className="lightbox-backdrop" onClick={() => setLightboxSrc(null)}>
           <button className="lightbox-close" onClick={() => setLightboxSrc(null)}>✕</button>
           <img src={lightboxSrc} alt="" className="lightbox-img" onClick={e => e.stopPropagation()} />
+        </div>
+      )}
+
+      {/* BOT UNLOCK MODAL */}
+      {botStep > 0 && (
+        <div className="modal-backdrop" onClick={() => { setBotStep(0); setBotWallet(''); setBotPayOption(null); setBotVerified(false); setBotVerifyError(''); }}>
+          <div className="modal-box bot-modal" onClick={e => e.stopPropagation()}>
+            <button className="modal-close" onClick={() => { setBotStep(0); setBotWallet(''); setBotPayOption(null); setBotVerified(false); setBotVerifyError(''); }}>✕</button>
+
+            {/* STEP 1: WALLET + PAYMENT OPTION */}
+            {botStep === 1 && (
+              <>
+                <h2 className="modal-title bot-modal-title">🤖 UNLOCK THE BOT</h2>
+                <p className="modal-subtitle">A local trading bot that runs on your machine. Your keys never leave your computer.</p>
+                <div className="bot-step-label">STEP 1 OF 2 — Your Wallet Address</div>
+                <input
+                  className="bot-wallet-input"
+                  placeholder="Your Solana wallet address (the one you're paying from)..."
+                  value={botWallet}
+                  onChange={e => setBotWallet(e.target.value.trim())}
+                />
+                <div className="bot-step-label" style={{ marginTop: '1.25rem' }}>CHOOSE PAYMENT METHOD</div>
+                <div className="bot-options">
+                  <button
+                    className={`bot-option${botPayOption === 'burn' ? ' bot-option--selected' : ''}`}
+                    onClick={() => setBotPayOption('burn')}
+                  >
+                    <div className="bot-option-title">🔥 BURN ROUTE</div>
+                    <div className="bot-option-desc">Send <strong>42,000 $DEODRANT</strong> to the incinerator address.<br />Tokens are burned forever. Gone. Pure commitment. Shiva approves.</div>
+                  </button>
+                  <button
+                    className={`bot-option${botPayOption === 'lp' ? ' bot-option--selected' : ''}`}
+                    onClick={() => setBotPayOption('lp')}
+                  >
+                    <div className="bot-option-title">💧 LP ROUTE</div>
+                    <div className="bot-option-desc">Send <strong>21,000 $DEODRANT + the same value in SOL</strong> to our treasury wallet.<br />Both are locked into the pump.fun LP, deepening liquidity for all holders.</div>
+                  </button>
+                </div>
+                <button
+                  className="xclean-go-btn"
+                  style={{ marginTop: '1.25rem', width: '100%' }}
+                  disabled={!botWallet || botWallet.length < 32 || !botPayOption}
+                  onClick={() => setBotStep(2)}
+                >
+                  NEXT →
+                </button>
+              </>
+            )}
+
+            {/* STEP 2: PAYMENT INSTRUCTIONS + VERIFY */}
+            {botStep === 2 && (
+              <>
+                <h2 className="modal-title bot-modal-title">💸 SEND PAYMENT</h2>
+
+                {botPayOption === 'burn' ? (
+                  <>
+                    <p className="modal-subtitle">Send exactly <strong>42,000 $DEODRANT</strong> from your wallet to the incinerator address below.</p>
+                    <div className="bot-payment-box">
+                      <div className="bot-payment-label">BURN ADDRESS — SEND 42,000 $DEODRANT TO:</div>
+                      <div className="bot-payment-addr" onClick={() => navigator.clipboard.writeText('1nc1nerator11111111111111111111111111111111')}>
+                        1nc1nerator11111111111111111111111111111111
+                        <span className="bot-copy-hint">📋 click to copy</span>
+                      </div>
+                      <div className="bot-payment-note">These tokens are burned permanently. We've told the chain to eat them.</div>
+                    </div>
+                  </>
+                ) : (
+                  <>
+                    <p className="modal-subtitle">Send <strong>21,000 $DEODRANT + equivalent value in SOL</strong> (at time of sending) to our treasury wallet.</p>
+                    <div className="bot-payment-box">
+                      <div className="bot-payment-label">TREASURY — SEND BOTH TOKENS TO:</div>
+                      <div className="bot-payment-addr" onClick={() => navigator.clipboard.writeText('Eb4hWanN3c7WQGviwdTqLqd1G5bDupGKu9RwG4Rv4zhH')}>
+                        Eb4hWanN3c7WQGviwdTqLqd1G5bDupGKu9RwG4Rv4zhH
+                        <span className="bot-copy-hint">📋 click to copy</span>
+                      </div>
+                      <div className="bot-payment-note">Your DEODRANT + SOL is locked into the pump.fun liquidity pool — permanently deepening LP depth for every holder.</div>
+                    </div>
+                  </>
+                )}
+
+                <div className="bot-step-label">SENDING FROM THIS WALLET:</div>
+                <div className="bot-wallet-display">{botWallet}</div>
+
+                <div className="bot-verify-row">
+                  <button className="bot-back-btn" onClick={() => setBotStep(1)}>← Back</button>
+                  <button
+                    className="xclean-go-btn"
+                    style={{ flex: 1 }}
+                    disabled={botVerifying}
+                    onClick={async () => {
+                      setBotVerifying(true);
+                      setBotVerifyError('');
+                      const dest = botPayOption === 'burn'
+                        ? '1nc1nerator11111111111111111111111111111111'
+                        : 'Eb4hWanN3c7WQGviwdTqLqd1G5bDupGKu9RwG4Rv4zhH';
+                      try {
+                        const rpc = 'https://api.mainnet-beta.solana.com';
+                        const sigResp = await fetch(rpc, {
+                          method: 'POST',
+                          headers: { 'Content-Type': 'application/json' },
+                          body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'getSignaturesForAddress', params: [dest, { limit: 50 }] })
+                        });
+                        const sigData = await sigResp.json();
+                        const sigs: Array<{ signature: string }> = sigData.result || [];
+                        let found = false;
+                        for (const s of sigs.slice(0, 20)) {
+                          const txResp = await fetch(rpc, {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'getTransaction', params: [s.signature, { encoding: 'jsonParsed', maxSupportedTransactionVersion: 0 }] })
+                          });
+                          const txData = await txResp.json();
+                          const keys: Array<{ pubkey?: string } | string> = txData.result?.transaction?.message?.accountKeys || [];
+                          if (keys.some((k: any) => (k.pubkey || k) === botWallet)) { found = true; break; }
+                        }
+                        if (found) { setBotVerified(true); setBotStep(3); }
+                        else { setBotVerifyError("Payment not found yet. Wait a moment for the transaction to confirm and try again. Still stuck? Reach us on Telegram."); }
+                      } catch {
+                        setBotVerifyError("Couldn't reach Solana network. Check your connection and try again.");
+                      } finally { setBotVerifying(false); }
+                    }}
+                  >
+                    {botVerifying ? 'CHECKING ON-CHAIN…' : "I'VE SENT IT — VERIFY NOW"}
+                  </button>
+                </div>
+
+                {botVerifyError && <p className="bot-verify-error">{botVerifyError}</p>}
+              </>
+            )}
+
+            {/* STEP 3: VERIFIED + DOWNLOAD */}
+            {botStep === 3 && botVerified && (
+              <>
+                <div className="xclean-done">
+                  <div className="xclean-done-icon">✅</div>
+                  <p className="xclean-done-text">PAYMENT VERIFIED, SAAR!</p>
+                  <p style={{ fontFamily: 'var(--font-body)', fontSize: '0.85rem', color: 'var(--comic-cream)', marginTop: '0.25rem' }}>The sacred can of DEODRANT is open. Spray responsibly.</p>
+                </div>
+
+                <a href="/deodrant_bot.py" download="deodrant_bot.py" className="bot-download-btn">
+                  ⬇ DOWNLOAD DEODRANT BOT v1.0
+                </a>
+
+                <div className="bot-instructions">
+                  <div className="bot-instr-title">HOW TO RUN YOUR BOT</div>
+                  <ol className="bot-instr-list">
+                    <li>Install Python 3.10+&nbsp;&nbsp;→&nbsp;&nbsp;<strong>python.org</strong></li>
+                    <li>Open a terminal and run: <code>pip install solana solders httpx</code></li>
+                    <li>Create a <strong>brand new Solana wallet</strong> — never use your main wallet for bots</li>
+                    <li>Run the bot once: <code>python deodrant_bot.py</code> — it creates <code>config.example.json</code></li>
+                    <li>Copy it to <code>config.json</code> and fill in your burner wallet private key + the $DEODRANT contract address</li>
+                    <li>Leave <code>dry_run: true</code> — watch the output, understand it, then go live</li>
+                    <li>Stop at any time with <strong>Ctrl+C</strong> — your funds stay in your wallet</li>
+                  </ol>
+                  <div className="bot-instr-warn">
+                    ⚠ Your private key is stored only in <code>config.json</code> on your machine. It never leaves your computer. Treat it like cash — never share it, never commit it to git, never paste it anywhere.<br /><br />
+                    ⚠ Only ever use a fresh burner wallet loaded with what you can afford to lose entirely. Bots can malfunction like an Indian trying to fight a train. The DEODRANT team accepts no liability for losses.
+                  </div>
+                </div>
+              </>
+            )}
+          </div>
         </div>
       )}
 

@@ -1990,6 +1990,175 @@ body {
    SPRAY CAN MOBILE MENU
    =========================== */
 
+/* ── BOT UNLOCK MODAL ───────────────────────────────────────────── */
+.bot-modal { max-width: 520px; text-align: left; }
+.bot-modal-title { margin-top: 0.5rem; }
+
+.bot-step-label {
+  font-family: var(--font-comic);
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  color: var(--comic-yellow);
+  margin-bottom: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+.bot-wallet-input {
+  width: 100%;
+  background: rgba(255,255,255,0.07);
+  border: 2px solid rgba(255,224,51,0.4);
+  color: var(--comic-cream);
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  padding: 0.6rem 0.75rem;
+  outline: none;
+  box-sizing: border-box;
+  transition: border-color 0.15s;
+}
+.bot-wallet-input:focus { border-color: var(--comic-yellow); }
+.bot-wallet-input::placeholder { color: rgba(255,255,255,0.3); }
+
+.bot-options {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.bot-option {
+  background: rgba(255,255,255,0.05);
+  border: 2px solid rgba(255,224,51,0.2);
+  color: var(--comic-cream);
+  text-align: left;
+  padding: 0.75rem 1rem;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+  width: 100%;
+}
+.bot-option:hover { background: rgba(255,224,51,0.07); border-color: rgba(255,224,51,0.5); }
+.bot-option--selected { border-color: var(--comic-yellow); background: rgba(255,224,51,0.1); }
+
+.bot-option-title {
+  font-family: var(--font-comic);
+  font-size: 1rem;
+  letter-spacing: 0.08em;
+  margin-bottom: 0.3rem;
+}
+.bot-option-desc { font-family: var(--font-body); font-size: 0.82rem; line-height: 1.4; }
+
+.bot-payment-box {
+  background: rgba(0,0,0,0.35);
+  border: 2px solid var(--comic-yellow);
+  padding: 0.85rem 1rem;
+  margin: 0.75rem 0;
+}
+.bot-payment-label {
+  font-family: var(--font-comic);
+  font-size: 0.7rem;
+  letter-spacing: 0.15em;
+  color: var(--comic-yellow);
+  margin-bottom: 0.4rem;
+}
+.bot-payment-addr {
+  font-family: monospace;
+  font-size: 0.78rem;
+  color: #fff;
+  word-break: break-all;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+.bot-copy-hint { font-size: 0.68rem; color: rgba(255,224,51,0.6); }
+.bot-payment-note { font-family: var(--font-body); font-size: 0.8rem; color: rgba(255,255,255,0.6); margin-top: 0.5rem; }
+
+.bot-wallet-display {
+  font-family: monospace;
+  font-size: 0.78rem;
+  color: rgba(255,255,255,0.7);
+  word-break: break-all;
+  padding: 0.4rem 0.5rem;
+  background: rgba(0,0,0,0.2);
+  border: 1px solid rgba(255,255,255,0.15);
+  margin-bottom: 1rem;
+}
+
+.bot-verify-row { display: flex; gap: 0.75rem; align-items: stretch; }
+.bot-back-btn {
+  background: none;
+  border: 2px solid rgba(255,255,255,0.3);
+  color: var(--comic-cream);
+  font-family: var(--font-comic);
+  font-size: 0.9rem;
+  padding: 0 1rem;
+  cursor: pointer;
+  transition: border-color 0.15s;
+}
+.bot-back-btn:hover { border-color: var(--comic-yellow); }
+
+.bot-verify-error {
+  color: #ff6b6b;
+  font-family: var(--font-body);
+  font-size: 0.82rem;
+  margin-top: 0.75rem;
+  line-height: 1.4;
+}
+
+.bot-download-btn {
+  display: block;
+  width: 100%;
+  background: var(--comic-yellow);
+  color: var(--comic-black);
+  border: 3px solid var(--comic-black);
+  font-family: var(--font-comic);
+  font-size: 1.2rem;
+  letter-spacing: 0.1em;
+  padding: 0.9rem;
+  text-align: center;
+  text-decoration: none;
+  box-shadow: 5px 5px 0 var(--comic-black);
+  transition: transform 0.1s, box-shadow 0.1s;
+  margin-bottom: 1.5rem;
+  box-sizing: border-box;
+}
+.bot-download-btn:hover {
+  transform: translate(-3px, -3px);
+  box-shadow: 8px 8px 0 var(--comic-black);
+}
+
+.bot-instructions {
+  background: rgba(0,0,0,0.3);
+  border: 2px solid rgba(255,255,255,0.1);
+  padding: 1rem;
+}
+.bot-instr-title {
+  font-family: var(--font-comic);
+  font-size: 0.8rem;
+  letter-spacing: 0.18em;
+  color: var(--comic-yellow);
+  margin-bottom: 0.75rem;
+}
+.bot-instr-list {
+  font-family: var(--font-body);
+  font-size: 0.82rem;
+  color: var(--comic-cream);
+  line-height: 1.7;
+  padding-left: 1.25rem;
+  margin: 0 0 0.75rem;
+}
+.bot-instr-list code {
+  background: rgba(255,255,255,0.1);
+  padding: 0.1rem 0.35rem;
+  font-size: 0.78rem;
+}
+.bot-instr-warn {
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  color: #ffa07a;
+  line-height: 1.5;
+  border-top: 1px solid rgba(255,255,255,0.1);
+  padding-top: 0.75rem;
+}
+
 /* ── LIGHTBOX ───────────────────────────────────────────────────── */
 .card-inline-img-wrap--clickable {
   cursor: zoom-in;
