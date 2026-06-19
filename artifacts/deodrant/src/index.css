@@ -760,7 +760,7 @@ body {
 
 .scroll-track {
   display: inline-flex;
-  animation: scroll-left 30s linear infinite;
+  animation: scroll-left 45s linear infinite;
 }
 
 .scroll-text {
