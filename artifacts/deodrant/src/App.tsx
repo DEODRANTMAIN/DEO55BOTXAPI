@@ -491,8 +491,9 @@ export default function App() {
           <div className="scroll-track">
             {Array.from({ length: 4 }).map((_, i) => (
               <span key={i} className="scroll-text">
-                ANTI-JEET • ANTI-RUG • ANTI-SMELL • BUILT ON SOL • SHIVA BLESSED •
-                BUY $DEODRANT TODAY • IF YOU CAN'T SMELL, YOU CAN'T SELL •
+                BUY $DEODRANT TODAY • IF YOU SMELL, YOU CAN'T SELL •
+                ANTI-JEET • ANTI-RUG • ANTI-COW PISS • BUILT ON SOL • SHIVA REPRESSED • BUY $DEODRANT TODAY • IF YOU SMELL, YOU CAN'T SELL •
+                ANTI-JEET • ANTI-RUG • ANTI-SMELL • BUILT ON SOL • SHIVA FEARED • BUY $DEODRANT TODAY • REMIGRATION NOW •
               </span>
             ))}
           </div>
