@@ -33,7 +33,7 @@ args = "PORT=23789 BASE_PATH=/ pnpm --filter @workspace/deodrant run dev"
 waitForPort = 23789
 
 [agent]
-stack = "PNPM_WORKSPACE"
+stack = "BEST_EFFORT_FALLBACK"
 expertMode = true
 
 [postMerge]
