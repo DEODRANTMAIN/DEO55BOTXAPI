@@ -82,6 +82,7 @@ DEFAULT_CONFIG = {
     "rpc_url": "https://api.mainnet-beta.solana.com",
     "private_key_base58": "PASTE_YOUR_BURNER_WALLET_PRIVATE_KEY_HERE",
     "target_token_mint":  "PASTE_DEODRANT_CONTRACT_ADDRESS_HERE",
+    "licensed_wallet":    "PASTE_YOUR_PAYING_WALLET_ADDRESS_HERE",
     "input_mint":         "So11111111111111111111111111111111111111112",
     "take_profit_pct":    3.0,
     "stop_loss_pct":      5.0,
@@ -122,6 +123,8 @@ def load_config() -> dict:
         errors.append("• private_key_base58 is not set in config.json")
     if "PASTE" in cfg.get("target_token_mint", "PASTE"):
         errors.append("• target_token_mint is not set in config.json")
+    if "PASTE" in cfg.get("licensed_wallet", "PASTE"):
+        errors.append("• licensed_wallet is not set in config.json")
     if errors:
         print("  Config incomplete:\n  " + "\n  ".join(errors))
         sys.exit(1)
@@ -193,6 +196,19 @@ def main():
     keypair  = Keypair.from_base58_string(cfg["private_key_base58"])
     client   = Client(cfg["rpc_url"])
     lamports = int(cfg["buy_amount_sol"] * 1_000_000_000)
+
+    # ── Wallet licence check ──────────────────────────────────────────
+    licensed = cfg.get("licensed_wallet", "").strip()
+    print(f"\n  🔐  LICENCE CHECK")
+    print(f"  Enter the wallet address you used to pay for this bot.")
+    entered = input("  Wallet address: ").strip()
+    if entered != licensed:
+        print("\n  ❌  Wallet address does not match the licensed wallet.")
+        print("  This copy of the bot is not authorised to run.")
+        print("  If you believe this is an error, contact us on Telegram: https://t.me/DEODRANTSPRAY\n")
+        sys.exit(1)
+    print("  ✅  Licence verified.\n")
+    # ─────────────────────────────────────────────────────────────────
 
     print(f"  Wallet  :  {keypair.pubkey()}")
     print(f"  Token   :  {cfg['target_token_mint']}")

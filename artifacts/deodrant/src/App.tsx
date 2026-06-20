@@ -252,6 +252,7 @@ export default function App() {
   const [botVerifying, setBotVerifying] = useState(false);
   const [botVerified, setBotVerified] = useState(false);
   const [botVerifyError, setBotVerifyError] = useState<React.ReactNode>('');
+  const [botPaymentWindowTs, setBotPaymentWindowTs] = useState<number>(0);
   const [xCleanupOpen, setXCleanupOpen] = useState(false);
   const [xLoggedIn, setXLoggedIn] = useState(false);
   const [xCleaning, setXCleaning] = useState(false);
@@ -835,7 +836,7 @@ export default function App() {
                   className="xclean-go-btn"
                   style={{ marginTop: '1.25rem', width: '100%' }}
                   disabled={!botWallet || botWallet.length < 32 || !botPayOption}
-                  onClick={() => setBotStep(2)}
+                  onClick={() => { setBotPaymentWindowTs(Date.now()); setBotStep(2); }}
                 >
                   NEXT →
                 </button>
@@ -849,7 +850,7 @@ export default function App() {
 
                 {botPayOption === 'burn' ? (
                   <>
-                    <p className="modal-subtitle">Send exactly <strong>42,000 $DEODRANT</strong> from your wallet to the incinerator address below.</p>
+                    <p className="modal-subtitle">Send exactly <strong>42,000 $DEODRANT</strong> from your wallet to the incinerator address below. Historical transactions won't work. One download per transaction.</p>
                     <div className="bot-payment-box">
                       <div className="bot-payment-label">BURN ADDRESS — SEND 42,000 $DEODRANT TO:</div>
                       <div className="bot-payment-addr" onClick={() => navigator.clipboard.writeText('1nc1nerator11111111111111111111111111111111')}>
@@ -861,7 +862,7 @@ export default function App() {
                   </>
                 ) : (
                   <>
-                    <p className="modal-subtitle">Send <strong>21,000 $DEODRANT + equivalent value in SOL</strong> (at time of sending) to our treasury wallet.</p>
+                    <p className="modal-subtitle">Send <strong>21,000 $DEODRANT + equivalent value in SOL</strong> (at time of sending) to our treasury wallet. Historical transactions won't work. One download per transaction.</p>
                     <div className="bot-payment-box">
                       <div className="bot-payment-label">TREASURY — SEND BOTH TOKENS TO:</div>
                       <div className="bot-payment-addr" onClick={() => navigator.clipboard.writeText('Eb4hWanN3c7WQGviwdTqLqd1G5bDupGKu9RwG4Rv4zhH')}>
@@ -905,6 +906,8 @@ export default function App() {
                             body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'getTransaction', params: [s.signature, { encoding: 'jsonParsed', maxSupportedTransactionVersion: 0 }] })
                           });
                           const txData = await txResp.json();
+                          const blockTime: number | null = txData.result?.blockTime ?? null;
+                          if (blockTime !== null && blockTime < botPaymentWindowTs / 1000) continue;
                           const keys: Array<{ pubkey?: string } | string> = txData.result?.transaction?.message?.accountKeys || [];
                           if (keys.some((k: any) => (k.pubkey || k) === botWallet)) { found = true; break; }
                         }
@@ -938,12 +941,17 @@ export default function App() {
 
                 <div className="bot-instructions">
                   <div className="bot-instr-title">HOW TO RUN YOUR BOT</div>
+                  <p style={{ fontFamily: 'var(--font-body)', fontSize: '0.8rem', color: 'var(--comic-yellow)', marginBottom: '0.75rem' }}>
+                    🔐 Your licensed wallet: <code style={{ wordBreak: 'break-all' }}>{botWallet}</code><br />
+                    The bot will ask you to enter this address each time it starts. Keep it handy.
+                  </p>
                   <ol className="bot-instr-list">
                     <li>Install Python 3.10+&nbsp;&nbsp;→&nbsp;&nbsp;<strong>python.org</strong></li>
                     <li>Open a terminal and run: <code>pip install solana solders httpx</code></li>
                     <li>Create a <strong>brand new Solana wallet</strong> — never use your main wallet for bots</li>
                     <li>Run the bot once: <code>python deodrant_bot.py</code> — it creates <code>config.example.json</code></li>
                     <li>Copy it to <code>config.json</code> and fill in your burner wallet private key + the $DEODRANT contract address</li>
+                    <li>Set <code>licensed_wallet</code> in config.json to your paying wallet: <code style={{ wordBreak: 'break-all', fontSize: '0.7rem' }}>{botWallet}</code></li>
                     <li>Leave <code>dry_run: true</code> — watch the output, understand it, then go live</li>
                     <li>Stop at any time with <strong>Ctrl+C</strong> — your funds stay in your wallet</li>
                   </ol>
