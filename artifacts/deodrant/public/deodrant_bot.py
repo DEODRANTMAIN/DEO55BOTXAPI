@@ -207,7 +207,7 @@ def sweep_profit(cfg: dict, keypair, client, profit_sol: float) -> None:
         print(f"  💰  Profit {profit_sol:.6f} SOL below sweep threshold ({threshold} SOL) — keeping in burner.")
         return
 
-    fee_buffer    = 10_000  # 0.00001 SOL reserved for fees
+    fee_buffer    = 10_000_000  # 0.01 SOL reserved for fees
     lamports      = int(profit_sol * 1_000_000_000) - fee_buffer
     if lamports <= 0:
         print("  ⚠  Sweep skipped: profit too small after fee buffer.")
