@@ -821,7 +821,7 @@ export default function App() {
                     onClick={() => setBotPayOption('burn')}
                   >
                     <div className="bot-option-title">🔥 BURN ROUTE</div>
-                    <div className="bot-option-desc">Send <strong>42,000 $DEODRANT</strong> to the incinerator address.<br />Tokens are burned forever. Gone. Pure commitment. Shiva approves.</div>
+                    <div className="bot-option-desc">Send <strong>42,000 $DEODRANT</strong> to the incinerator address.<br />Tokens are burned forever. Gone. Pure commitment. Shiva fears this. As the fire rises.</div>
                   </button>
                   <button
                     className={`bot-option${botPayOption === 'lp' ? ' bot-option--selected' : ''}`}
