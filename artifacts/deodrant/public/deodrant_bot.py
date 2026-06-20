@@ -46,18 +46,29 @@
   2. Open a terminal (Mac: Terminal app / Windows: PowerShell) and run:
          pip install solana solders httpx
 
-  3. Create a NEW dedicated wallet (run this in your terminal):
+  3. Create a NEW dedicated BURNER wallet just for trading — NOT the wallet
+     you used to pay for the bot. Run this in your terminal:
          python -c "from solders.keypair import Keypair; kp = Keypair(); print('Public key:', kp.pubkey()); print('Private key (base58):', kp)"
      Copy BOTH outputs and save them somewhere safe and private.
 
+     ⚠  Two wallets — two roles:
+       • PAYING WALLET   — the wallet you used to purchase bot access.
+                           Its ADDRESS goes in licensed_wallet in config.json.
+                           Its private key is NEVER needed here.
+       • BURNER WALLET   — a brand-new wallet created in this step.
+                           Its PRIVATE KEY goes in private_key_base58.
+                           Only load it with SOL you can afford to lose.
+
   4. A file called config.example.json is created next to this script
      when you first run it.  Copy it to config.json and fill in:
-       • private_key_base58   ← the private key from step 3
+       • private_key_base58   ← the BURNER wallet private key from step 3
+       • licensed_wallet      ← the ADDRESS of the wallet you paid with
+                                 (not the burner — your paying wallet address)
        • target_token_mint    ← $DEODRANT contract address (on deodrant.fun)
        • buy_amount_sol       ← how much SOL to spend per trade (start tiny)
        • dry_run: true        ← LEAVE THIS TRUE until you understand the output
 
-  5. Send a SMALL amount of SOL to the public key from step 3.
+  5. Send a SMALL amount of SOL to the BURNER wallet public key from step 3.
 
   6. Run the bot:
          python deodrant_bot.py
@@ -209,6 +220,18 @@ def main():
         sys.exit(1)
     print("  ✅  Licence verified.\n")
     # ─────────────────────────────────────────────────────────────────
+
+    # Safety guardrail: warn if the burner wallet is the paying wallet
+    if str(keypair.pubkey()) == licensed:
+        print("  ⚠️  WARNING: Your trading wallet matches your licensed (paying) wallet.")
+        print("  You're about to trade using your main/paying wallet — this is not recommended.")
+        print("  If something goes wrong, you could lose more than just your trading funds.")
+        print("  The safer option is to create a fresh burner wallet and update config.json.")
+        confirm = input("\n  Type 'yes' to continue anyway, or press Enter to exit: ").strip().lower()
+        if confirm != "yes":
+            print("\n  Exiting. Create a dedicated burner wallet for trading — it's worth it.\n")
+            sys.exit(0)
+        print()
 
     print(f"  Wallet  :  {keypair.pubkey()}")
     print(f"  Token   :  {cfg['target_token_mint']}")

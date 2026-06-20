@@ -941,17 +941,30 @@ export default function App() {
 
                 <div className="bot-instructions">
                   <div className="bot-instr-title">HOW TO RUN YOUR BOT</div>
-                  <p style={{ fontFamily: 'var(--font-body)', fontSize: '0.8rem', color: 'var(--comic-yellow)', marginBottom: '0.75rem' }}>
-                    🔐 Your licensed wallet: <code style={{ wordBreak: 'break-all' }}>{botWallet}</code><br />
-                    The bot will ask you to enter this address each time it starts. Keep it handy.
-                  </p>
+                  <div style={{ fontFamily: 'var(--font-body)', fontSize: '0.8rem', background: 'rgba(0,0,0,0.3)', border: '1px solid var(--comic-yellow)', borderRadius: '6px', padding: '0.75rem', marginBottom: '0.75rem' }}>
+                    <div style={{ color: 'var(--comic-yellow)', fontWeight: 700, marginBottom: '0.4rem' }}>🔐 TWO WALLETS — TWO ROLES</div>
+                    <div style={{ color: 'var(--comic-cream)', marginBottom: '0.3rem' }}>
+                      <strong style={{ color: 'var(--comic-yellow)' }}>PAYING WALLET</strong> — the wallet you just paid with. Its <em>address</em> goes in <code>licensed_wallet</code> for licence verification. Its private key is <strong>never needed</strong>.
+                    </div>
+                    <div style={{ color: 'var(--comic-cream)', padding: '0.3rem 0', borderTop: '1px solid rgba(255,255,255,0.1)', marginTop: '0.3rem' }}>
+                      Your paying wallet: <code style={{ wordBreak: 'break-all', fontSize: '0.7rem' }}>{botWallet}</code>
+                    </div>
+                    <div style={{ color: 'var(--comic-cream)', marginTop: '0.4rem' }}>
+                      <strong style={{ color: '#ff8c42' }}>BURNER WALLET</strong> — a brand-new wallet you create just for trading. Its <em>private key</em> goes in <code>private_key_base58</code>. Only load it with SOL you can afford to lose.
+                    </div>
+                  </div>
                   <ol className="bot-instr-list">
                     <li>Install Python 3.10+&nbsp;&nbsp;→&nbsp;&nbsp;<strong>python.org</strong></li>
                     <li>Open a terminal and run: <code>pip install solana solders httpx</code></li>
-                    <li>Create a <strong>brand new Solana wallet</strong> — never use your main wallet for bots</li>
+                    <li>Create a <strong>brand-new burner wallet</strong> — <em>not</em> the wallet you paid with</li>
                     <li>Run the bot once: <code>python deodrant_bot.py</code> — it creates <code>config.example.json</code></li>
-                    <li>Copy it to <code>config.json</code> and fill in your burner wallet private key + the $DEODRANT contract address</li>
-                    <li>Set <code>licensed_wallet</code> in config.json to your paying wallet: <code style={{ wordBreak: 'break-all', fontSize: '0.7rem' }}>{botWallet}</code></li>
+                    <li>Copy it to <code>config.json</code> and set:
+                      <ul style={{ marginTop: '0.3rem', paddingLeft: '1rem' }}>
+                        <li><code>private_key_base58</code> → your <strong>burner</strong> wallet private key</li>
+                        <li><code>licensed_wallet</code> → your <strong>paying</strong> wallet address (shown above)</li>
+                        <li><code>target_token_mint</code> → $DEODRANT contract address</li>
+                      </ul>
+                    </li>
                     <li>Leave <code>dry_run: true</code> — watch the output, understand it, then go live</li>
                     <li>Stop at any time with <strong>Ctrl+C</strong> — your funds stay in your wallet</li>
                   </ol>
