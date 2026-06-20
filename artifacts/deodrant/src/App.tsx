@@ -251,7 +251,7 @@ export default function App() {
   const [botPayOption, setBotPayOption] = useState<'burn' | 'lp' | null>(null);
   const [botVerifying, setBotVerifying] = useState(false);
   const [botVerified, setBotVerified] = useState(false);
-  const [botVerifyError, setBotVerifyError] = useState('');
+  const [botVerifyError, setBotVerifyError] = useState<React.ReactNode>('');
   const [xCleanupOpen, setXCleanupOpen] = useState(false);
   const [xLoggedIn, setXLoggedIn] = useState(false);
   const [xCleaning, setXCleaning] = useState(false);
@@ -909,7 +909,7 @@ export default function App() {
                           if (keys.some((k: any) => (k.pubkey || k) === botWallet)) { found = true; break; }
                         }
                         if (found) { setBotVerified(true); setBotStep(3); }
-                        else { setBotVerifyError("Payment not found yet. Wait a moment for the transaction to confirm and try again. Still stuck? Reach us on Telegram."); }
+                        else { setBotVerifyError(<>Payment not found yet. Wait a moment for the transaction to confirm and try again. Still stuck? Reach us on <a href="https://t.me/DEODRANTSPRAY" target="_blank" rel="noopener noreferrer">Telegram</a>.</>); }
                       } catch {
                         setBotVerifyError("Couldn't reach Solana network. Check your connection and try again.");
                       } finally { setBotVerifying(false); }
