@@ -100,7 +100,10 @@ DEFAULT_CONFIG = {
     "buy_amount_sol":     0.05,
     "slippage_bps":       150,
     "poll_interval_sec":  10,
-    "dry_run":            True
+    "dry_run":            True,
+    "profit_sweep":       False,
+    "sweep_threshold_sol": 0.1,
+    "safety_wallet":      "PASTE_YOUR_COLD_WALLET_ADDRESS_HERE"
 }
 
 JUPITER_PRICE = "https://price.jup.ag/v4/price"
@@ -136,6 +139,8 @@ def load_config() -> dict:
         errors.append("• target_token_mint is not set in config.json")
     if "PASTE" in cfg.get("licensed_wallet", "PASTE"):
         errors.append("• licensed_wallet is not set in config.json")
+    if cfg.get("profit_sweep") and "PASTE" in cfg.get("safety_wallet", "PASTE"):
+        errors.append("• safety_wallet must be set when profit_sweep is enabled")
     if errors:
         print("  Config incomplete:\n  " + "\n  ".join(errors))
         sys.exit(1)
@@ -193,6 +198,55 @@ def execute_swap(cfg: dict, quote: dict, keypair, client) -> str | None:
         return None
 
 # ─────────────────────────────────────────────────────────────────
+def sweep_profit(cfg: dict, keypair, client, profit_sol: float) -> None:
+    """Transfer profit_sol SOL to the configured safety wallet."""
+    safety_wallet = cfg.get("safety_wallet", "").strip()
+    threshold     = float(cfg.get("sweep_threshold_sol", 0.1))
+
+    if profit_sol < threshold:
+        print(f"  💰  Profit {profit_sol:.6f} SOL below sweep threshold ({threshold} SOL) — keeping in burner.")
+        return
+
+    fee_buffer    = 10_000  # 0.00001 SOL reserved for fees
+    lamports      = int(profit_sol * 1_000_000_000) - fee_buffer
+    if lamports <= 0:
+        print("  ⚠  Sweep skipped: profit too small after fee buffer.")
+        return
+
+    if cfg.get("dry_run", True):
+        print(f"  [DRY RUN] Would sweep {lamports / 1e9:.6f} SOL → safety wallet {safety_wallet[:8]}…{safety_wallet[-6:]}")
+        return
+
+    try:
+        from solders.pubkey import Pubkey
+        from solders.system_program import transfer as sol_transfer, TransferParams
+        from solders.message import MessageV0
+        from solders.transaction import VersionedTransaction
+
+        dest     = Pubkey.from_string(safety_wallet)
+        bh_resp  = client.get_latest_blockhash()
+        blockhash = bh_resp.value.blockhash
+
+        ix = sol_transfer(TransferParams(
+            from_pubkey=keypair.pubkey(),
+            to_pubkey=dest,
+            lamports=lamports,
+        ))
+        msg = MessageV0.try_compile(
+            payer=keypair.pubkey(),
+            instructions=[ix],
+            address_lookup_table_accounts=[],
+            recent_blockhash=blockhash,
+        )
+        tx  = VersionedTransaction(msg, [keypair])
+        res = client.send_raw_transaction(bytes(tx))
+        sig = str(res.value)
+        print(f"  💰  Swept {lamports / 1e9:.6f} SOL to safety wallet.")
+        print(f"      TX: https://solscan.io/tx/{sig}")
+    except Exception as e:
+        print(f"  ⚠  Profit sweep failed: {e}")
+
+# ─────────────────────────────────────────────────────────────────
 def main():
     banner()
 
@@ -237,7 +291,13 @@ def main():
     print(f"  Token   :  {cfg['target_token_mint']}")
     print(f"  TP / SL :  +{cfg['take_profit_pct']}%  /  -{cfg['stop_loss_pct']}%")
     print(f"  Per trade: {cfg['buy_amount_sol']} SOL")
-    print(f"  Mode    :  {'🧪  DRY RUN — no real trades' if cfg.get('dry_run') else '🔴  LIVE TRADING'}\n")
+    print(f"  Mode    :  {'🧪  DRY RUN — no real trades' if cfg.get('dry_run') else '🔴  LIVE TRADING'}")
+    if cfg.get("profit_sweep"):
+        sw = cfg.get("safety_wallet", "")
+        print(f"  Sweep   :  🟢 ON — threshold {cfg.get('sweep_threshold_sol', 0.1)} SOL → {sw[:8]}…{sw[-6:]}")
+    else:
+        print(f"  Sweep   :  ⚫ OFF (profit_sweep: false in config)")
+    print()
 
     if not cfg.get("dry_run"):
         print("  ⚠  LIVE MODE.  Real SOL will be spent.  Ctrl+C to abort.\n")
@@ -273,8 +333,11 @@ def main():
                 print(f"  🎯  Take-profit hit at {chg:+.2f}% — exiting position...")
                 # TODO: reverse swap (token → SOL) using same pattern as buy
                 in_position = False
+                profit_sol  = cfg["buy_amount_sol"] * (chg / 100)
                 buy_price   = None
-                print("  Position closed.")
+                print(f"  Position closed.  Estimated profit: {profit_sol:.6f} SOL")
+                if cfg.get("profit_sweep"):
+                    sweep_profit(cfg, keypair, client, profit_sol)
 
             elif chg <= -cfg["stop_loss_pct"]:
                 print(f"  🛑  Stop-loss hit at {chg:+.2f}% — exiting position...")
