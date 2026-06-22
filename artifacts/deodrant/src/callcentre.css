@@ -233,14 +233,17 @@
   position: relative;
 }
 .cc-pricing-card--featured {
-  border-color: rgba(255, 229, 0, 0.32);
-  background: rgba(0, 0, 0, 0.69);
+  border-color: rgba(255, 229, 0, 0.4);
+  background: rgba(0, 0, 0, 1);
 }
+.cc-pricing-card--featured .cc-pricing-featured-badge { background: #FFE033; color: #0a0a14; }
 .cc-pricing-card--featured .cc-pricing-price { color: #FFE500; }
-.cc-pricing-card--featured .cc-pricing-period { color: rgba(180, 232, 255, 0.52); }
-.cc-pricing-card--featured .cc-pricing-label { color: rgba(180, 232, 255, 0.62); border-top-color: rgba(180, 232, 255, 0.12); }
+.cc-pricing-card--featured .cc-pricing-period { color: #FFE033; }
+.cc-pricing-card--featured .cc-pricing-label { color: #FFE033; border-top-color: rgba(255, 224, 51, 0.18); }
 .cc-pricing-card--featured .cc-pricing-features li { color: rgba(180, 232, 255, 0.72); }
 .cc-pricing-card--featured .cc-pricing-features li::before { color: #7DD8FF; }
+.cc-pricing-card--featured .cc-btn--primary { background: #FFE033; color: #0a0a14; }
+.cc-pricing-card--featured .cc-btn--primary:hover { background: #f5d400; }
 .cc-pricing-featured-badge {
   position: absolute;
   top: -0.6rem;
