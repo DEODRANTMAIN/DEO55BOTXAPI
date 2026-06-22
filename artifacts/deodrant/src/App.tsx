@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState, useCallback } from "react";
 import { useLocation } from "wouter";
 import "./index.css";
-import CallCentre from "./pages/CallCentre";
 
 // ── X Cleanup feature gate ──────────────────────────────────────────────────
 // Set to true once you have an X API key and the backend routes are wired up.
@@ -242,8 +241,7 @@ const halftoneRows = Array.from({ length: 20 });
 const halftoneCols = Array.from({ length: 30 });
 
 export default function App() {
-  const [location, navigate] = useLocation();
-  if (location.startsWith('/call-centre')) return <CallCentre />;
+  const [, navigate] = useLocation();
 
   const videoRef = useRef<HTMLVideoElement>(null);
   const [videoLoaded, setVideoLoaded] = useState(false);

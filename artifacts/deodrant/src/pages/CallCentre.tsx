@@ -77,7 +77,7 @@ function DeodrantLightbox({ onClose }: { onClose: () => void }) {
         <button className="cc-lightbox-close" onClick={onClose}>✕</button>
         <div className="cc-lightbox-title">🪙 GET $DEODRANT</div>
         <div className="cc-lightbox-sub">
-          Hold 420+ $DEODRANT on Solana to unlock <strong style={{ color: '#FFE033' }}>$4.20/month pricing</strong> — saving $37.80/month vs standard.
+          Hold 420+ $DEODRANT on Solana to unlock <strong style={{ color: '#3D1FA8' }}>$4.20/month pricing</strong> — saving $37.80/month vs standard.
         </div>
 
         <div className="cc-contract-box">
@@ -225,7 +225,7 @@ function IntroView({
             <button className="cc-btn cc-btn--outline cc-btn--full" onClick={() => onGetStarted('signup')}>
               Get started
             </button>
-            <div style={{ marginTop: '0.75rem', textAlign: 'center', fontSize: '0.75rem', color: 'rgba(240,237,230,0.35)' }}>
+            <div style={{ marginTop: '0.75rem', textAlign: 'center', fontSize: '0.75rem', color: 'rgba(28,11,85,0.33)' }}>
               Save $37.80/mo by holding $DEODRANT
             </div>
           </div>
@@ -235,7 +235,7 @@ function IntroView({
       {/* Cost comparison */}
       <div className="cc-cost-section">
         <div className="cc-section-title">HUMAN vs AI — THE NUMBERS</div>
-        <p style={{ fontSize: '0.85rem', color: 'rgba(240,237,230,0.5)', marginBottom: '1rem', lineHeight: '1.6' }}>
+        <p style={{ fontSize: '0.85rem', color: 'rgba(28,11,85,0.48)', marginBottom: '1rem', lineHeight: '1.6' }}>
           You use your own Twilio and OpenAI accounts — you pay them directly at their published rates. We don't mark up API costs. Your total cost is their API fees + our $4.20/month bundling fee.
         </p>
         <div style={{ overflowX: 'auto' }}>
@@ -310,12 +310,12 @@ function IntroView({
             <div className="cc-breakdown-value">~$0.25</div>
             <div className="cc-breakdown-sub">Audio in + out, paid to OpenAI</div>
           </div>
-          <div className="cc-breakdown-item" style={{ borderColor: 'rgba(255,224,51,0.25)' }}>
+          <div className="cc-breakdown-item" style={{ borderColor: 'rgba(107,75,194,0.22)' }}>
             <div className="cc-breakdown-label">Total per 2-min call</div>
             <div className="cc-breakdown-value">~$0.27</div>
             <div className="cc-breakdown-sub">Your direct API costs</div>
           </div>
-          <div className="cc-breakdown-item" style={{ borderColor: 'rgba(52,211,153,0.25)' }}>
+          <div className="cc-breakdown-item" style={{ borderColor: 'rgba(40,144,127,0.22)' }}>
             <div className="cc-breakdown-label">DEODRANT fee (1,400 calls)</div>
             <div className="cc-breakdown-value">$0.003</div>
             <div className="cc-breakdown-sub">$4.20/mo flat — per-call share</div>
@@ -330,16 +330,16 @@ function IntroView({
             { calls: 1000, api: 270, fee: 4.20, human: 4200 },
           ].map(({ calls, api, fee, human }) => (
             <div key={calls} className="cc-card cc-card--yellow" style={{ textAlign: 'center' }}>
-              <div style={{ fontSize: '0.72rem', color: 'rgba(240,237,230,0.4)', marginBottom: '0.4rem', textTransform: 'uppercase', letterSpacing: '0.08em' }}>
+              <div style={{ fontSize: '0.72rem', color: 'rgba(28,11,85,0.38)', marginBottom: '0.4rem', textTransform: 'uppercase', letterSpacing: '0.08em' }}>
                 {calls} calls / month
               </div>
-              <div style={{ fontFamily: 'var(--font-comic)', fontSize: '1.5rem', color: '#FFE033' }}>
+              <div style={{ fontFamily: 'var(--font-comic)', fontSize: '1.5rem', color: '#3D1FA8' }}>
                 ~${(api + fee).toFixed(0)}/mo
               </div>
-              <div style={{ fontSize: '0.72rem', color: 'rgba(240,237,230,0.4)', marginTop: '0.2rem' }}>
+              <div style={{ fontSize: '0.72rem', color: 'rgba(28,11,85,0.38)', marginTop: '0.2rem' }}>
                 vs ~${human.toLocaleString()}/mo human
               </div>
-              <div style={{ fontSize: '0.7rem', color: '#34d399', marginTop: '0.4rem' }}>
+              <div style={{ fontSize: '0.7rem', color: '#28907F', marginTop: '0.4rem' }}>
                 Save ~${(human - api - fee).toLocaleString(undefined, { maximumFractionDigits: 0 })}/mo
               </div>
             </div>
@@ -369,14 +369,14 @@ function IntroView({
       {/* Infrastructure */}
       <div style={{ marginBottom: '2rem' }}>
         <div className="cc-section-title">THE INFRASTRUCTURE</div>
-        <p style={{ fontSize: '0.85rem', color: 'rgba(240,237,230,0.5)', marginBottom: '1rem', lineHeight: '1.6' }}>
+        <p style={{ fontSize: '0.85rem', color: 'rgba(28,11,85,0.48)', marginBottom: '1rem', lineHeight: '1.6' }}>
           Sign up to each provider below, get your API keys, and enter them in your dashboard. All links go directly to their signup pages.
         </p>
         <div className="cc-infra-grid">
           <div className="cc-infra-card">
             <div className="cc-infra-name">📞 Twilio</div>
             <div className="cc-infra-cost">Phone numbers: ~$1.50/mo · Calls: ~$0.01/min</div>
-            <div style={{ fontSize: '0.75rem', color: 'rgba(240,237,230,0.4)', marginBottom: '0.5rem', lineHeight: '1.5' }}>
+            <div style={{ fontSize: '0.75rem', color: 'rgba(28,11,85,0.38)', marginBottom: '0.5rem', lineHeight: '1.5' }}>
               Handles inbound/outbound calling in 60+ countries. Provision a local number for your business.
             </div>
             <a href="https://www.twilio.com/try-twilio" target="_blank" rel="noopener noreferrer" className="cc-infra-link">
@@ -386,7 +386,7 @@ function IntroView({
           <div className="cc-infra-card">
             <div className="cc-infra-name">🧠 OpenAI</div>
             <div className="cc-infra-cost">Realtime API: ~$0.25 per 2-min call</div>
-            <div style={{ fontSize: '0.75rem', color: 'rgba(240,237,230,0.4)', marginBottom: '0.5rem', lineHeight: '1.5' }}>
+            <div style={{ fontSize: '0.75rem', color: 'rgba(28,11,85,0.38)', marginBottom: '0.5rem', lineHeight: '1.5' }}>
               Powers the AI voice — GPT-4o Realtime processes audio in real time, no transcription lag. Their GPUs, your key.
             </div>
             <a href="https://platform.openai.com/signup" target="_blank" rel="noopener noreferrer" className="cc-infra-link">
@@ -401,10 +401,10 @@ function IntroView({
 
       {/* Bottom CTA */}
       <div style={{ textAlign: 'center', padding: '2rem 0' }}>
-        <div style={{ fontFamily: 'var(--font-comic)', fontSize: '1.8rem', color: '#FFE033', marginBottom: '0.75rem', letterSpacing: '0.04em' }}>
+        <div style={{ fontFamily: 'var(--font-comic)', fontSize: '1.8rem', color: '#3D1FA8', marginBottom: '0.75rem', letterSpacing: '0.04em' }}>
           Ready to replace your receptionist?
         </div>
-        <p style={{ fontSize: '0.9rem', color: 'rgba(240,237,230,0.5)', marginBottom: '1.5rem' }}>
+        <p style={{ fontSize: '0.9rem', color: 'rgba(28,11,85,0.48)', marginBottom: '1.5rem' }}>
           Takes 5 minutes to set up. No contract. Cancel any time.
         </p>
         <button className="cc-btn cc-btn--primary" style={{ fontSize: '1.1rem', padding: '0.85rem 2.5rem' }} onClick={() => onGetStarted('signup')}>
@@ -620,7 +620,7 @@ function OnboardingWizard({
               </div>
             </div>
 
-            <div style={{ fontSize: '0.72rem', color: 'rgba(240,237,230,0.3)', marginBottom: '1rem', lineHeight: '1.5' }}>
+            <div style={{ fontSize: '0.72rem', color: 'rgba(28,11,85,0.28)', marginBottom: '1rem', lineHeight: '1.5' }}>
               🔒 Keys are encrypted and stored locally in your browser. They are sent only to Twilio and OpenAI's servers when you receive a call.
             </div>
 
@@ -645,8 +645,8 @@ function OnboardingWizard({
             </div>
 
             <div className="cc-card" style={{ marginBottom: '1rem' }}>
-              <div style={{ fontSize: '0.8rem', color: 'rgba(240,237,230,0.5)', lineHeight: '1.6', marginBottom: '0.75rem' }}>
-                <strong style={{ color: '#FFE033' }}>How to get a number in Twilio:</strong><br />
+              <div style={{ fontSize: '0.8rem', color: 'rgba(28,11,85,0.48)', lineHeight: '1.6', marginBottom: '0.75rem' }}>
+                <strong style={{ color: '#3D1FA8' }}>How to get a number in Twilio:</strong><br />
                 1. Log into <a href="https://console.twilio.com" target="_blank" rel="noopener noreferrer" className="cc-infra-link">console.twilio.com</a><br />
                 2. Phone Numbers → Manage → Buy a number<br />
                 3. Select your country, choose a local number<br />
@@ -730,7 +730,7 @@ function OnboardingWizard({
 
             {bizName && (
               <div style={{ marginBottom: '1rem' }}>
-                <div style={{ fontSize: '0.72rem', color: 'rgba(240,237,230,0.4)', marginBottom: '0.35rem', textTransform: 'uppercase', letterSpacing: '0.06em' }}>System prompt preview</div>
+                <div style={{ fontSize: '0.72rem', color: 'rgba(28,11,85,0.38)', marginBottom: '0.35rem', textTransform: 'uppercase', letterSpacing: '0.06em' }}>System prompt preview</div>
                 <div className="cc-prompt-preview">
                   {buildSystemPrompt({ businessName: bizName, industry, businessHours: bizHours, services, faqs, personality })}
                 </div>
@@ -827,15 +827,15 @@ function MainDashboard({
 
           {dialogue && (
             <div className="cc-card" style={{ marginBottom: '1rem' }}>
-              <div style={{ fontSize: '0.72rem', color: 'rgba(240,237,230,0.4)', textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: '0.5rem' }}>Active configuration</div>
-              <div style={{ fontSize: '0.9rem', color: '#f0ede6', marginBottom: '0.25rem' }}>{dialogue.businessName}</div>
-              <div style={{ fontSize: '0.8rem', color: 'rgba(240,237,230,0.45)' }}>{dialogue.industry} · {dialogue.businessHours}</div>
+              <div style={{ fontSize: '0.72rem', color: 'rgba(28,11,85,0.38)', textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: '0.5rem' }}>Active configuration</div>
+              <div style={{ fontSize: '0.9rem', color: '#1C0B55', marginBottom: '0.25rem' }}>{dialogue.businessName}</div>
+              <div style={{ fontSize: '0.8rem', color: 'rgba(28,11,85,0.42)' }}>{dialogue.industry} · {dialogue.businessHours}</div>
             </div>
           )}
 
-          <div className="cc-card" style={{ background: 'rgba(232,40,30,0.05)', borderColor: 'rgba(232,40,30,0.2)' }}>
-            <div style={{ fontSize: '0.8rem', color: 'rgba(240,237,230,0.5)', lineHeight: '1.6' }}>
-              <strong style={{ color: '#ff7b74' }}>⚠ Integration pending</strong><br />
+          <div className="cc-card" style={{ background: 'rgba(155,40,40,0.06)', borderColor: 'rgba(155,40,40,0.2)' }}>
+            <div style={{ fontSize: '0.8rem', color: 'rgba(28,11,85,0.48)', lineHeight: '1.6' }}>
+              <strong style={{ color: '#9B2828' }}>⚠ Integration pending</strong><br />
               Your Twilio webhook hasn't been connected yet. The AI will start answering calls once you point your Twilio phone number's "A CALL COMES IN" webhook to your DEODRANT Call Centre endpoint. This is set up for you when Twilio integration goes live.
             </div>
           </div>
@@ -858,9 +858,9 @@ function MainDashboard({
                 <div key={log.id} className="cc-card" style={{ marginBottom: '0.75rem' }}>
                   <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.82rem' }}>
                     <span>{log.callerNumber}</span>
-                    <span style={{ color: 'rgba(240,237,230,0.45)' }}>{new Date(log.timestamp).toLocaleString()}</span>
+                    <span style={{ color: 'rgba(28,11,85,0.42)' }}>{new Date(log.timestamp).toLocaleString()}</span>
                   </div>
-                  <div style={{ fontSize: '0.75rem', color: 'rgba(240,237,230,0.4)', marginTop: '0.25rem' }}>{log.durationSec}s · {log.transcript.substring(0, 120)}…</div>
+                  <div style={{ fontSize: '0.75rem', color: 'rgba(28,11,85,0.38)', marginTop: '0.25rem' }}>{log.durationSec}s · {log.transcript.substring(0, 120)}…</div>
                 </div>
               ))}
             </div>
@@ -875,7 +875,7 @@ function MainDashboard({
 
           {/* Plan / wallet */}
           <div style={{ marginBottom: '1.5rem' }}>
-            <div style={{ fontSize: '0.75rem', color: 'rgba(240,237,230,0.4)', textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: '0.75rem' }}>Your plan</div>
+            <div style={{ fontSize: '0.75rem', color: 'rgba(28,11,85,0.38)', textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: '0.75rem' }}>Your plan</div>
             <div className={`cc-plan-banner ${isHolder ? 'cc-plan-banner--holder' : 'cc-plan-banner--standard'}`}>
               <div>
                 <div className="cc-plan-name">{isHolder ? '🪙 DEODRANT HOLDER' : 'STANDARD PLAN'}</div>
@@ -898,7 +898,7 @@ function MainDashboard({
                   {verifying ? '…' : 'Verify'}
                 </button>
               </div>
-              {verifyMsg && <div style={{ fontSize: '0.78rem', color: verifyMsg.startsWith('✓') ? '#34d399' : 'rgba(240,237,230,0.5)', marginTop: '0.4rem' }}>{verifyMsg}</div>}
+              {verifyMsg && <div style={{ fontSize: '0.78rem', color: verifyMsg.startsWith('✓') ? '#28907F' : 'rgba(28,11,85,0.48)', marginTop: '0.4rem' }}>{verifyMsg}</div>}
             </div>
           </div>
 
@@ -906,12 +906,12 @@ function MainDashboard({
 
           {/* API keys */}
           <div style={{ marginBottom: '1.5rem' }}>
-            <div style={{ fontSize: '0.75rem', color: 'rgba(240,237,230,0.4)', textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: '0.75rem' }}>API keys</div>
+            <div style={{ fontSize: '0.75rem', color: 'rgba(28,11,85,0.38)', textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: '0.75rem' }}>API keys</div>
             <div className="cc-card">
-              <div style={{ fontSize: '0.82rem', color: 'rgba(240,237,230,0.6)', lineHeight: '1.6' }}>
-                Twilio SID: <span style={{ color: '#f0ede6', fontFamily: 'monospace' }}>{ccState.apiKeys?.twilioSid ? '●●●●' + ccState.apiKeys.twilioSid.slice(-4) : '—'}</span><br />
-                Twilio Token: <span style={{ color: '#f0ede6', fontFamily: 'monospace' }}>{ccState.apiKeys?.twilioToken ? '●●●●' + ccState.apiKeys.twilioToken.slice(-4) : '—'}</span><br />
-                OpenAI Key: <span style={{ color: '#f0ede6', fontFamily: 'monospace' }}>{ccState.apiKeys?.openaiKey ? '●●●●' + ccState.apiKeys.openaiKey.slice(-4) : '—'}</span>
+              <div style={{ fontSize: '0.82rem', color: 'rgba(28,11,85,0.58)', lineHeight: '1.6' }}>
+                Twilio SID: <span style={{ color: '#1C0B55', fontFamily: 'monospace' }}>{ccState.apiKeys?.twilioSid ? '●●●●' + ccState.apiKeys.twilioSid.slice(-4) : '—'}</span><br />
+                Twilio Token: <span style={{ color: '#1C0B55', fontFamily: 'monospace' }}>{ccState.apiKeys?.twilioToken ? '●●●●' + ccState.apiKeys.twilioToken.slice(-4) : '—'}</span><br />
+                OpenAI Key: <span style={{ color: '#1C0B55', fontFamily: 'monospace' }}>{ccState.apiKeys?.openaiKey ? '●●●●' + ccState.apiKeys.openaiKey.slice(-4) : '—'}</span>
               </div>
               <button className="cc-btn cc-btn--ghost cc-btn--sm" style={{ marginTop: '0.75rem' }} onClick={() => onUpdate({ ...ccState, onboardingStep: 1 })}>
                 Update API keys
@@ -923,12 +923,12 @@ function MainDashboard({
 
           {/* Profile */}
           <div>
-            <div style={{ fontSize: '0.75rem', color: 'rgba(240,237,230,0.4)', textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: '0.75rem' }}>Account</div>
+            <div style={{ fontSize: '0.75rem', color: 'rgba(28,11,85,0.38)', textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: '0.75rem' }}>Account</div>
             <div className="cc-card">
-              <div style={{ fontSize: '0.85rem', color: 'rgba(240,237,230,0.7)', lineHeight: '1.8' }}>
-                <strong style={{ color: '#f0ede6' }}>{user.name}</strong><br />
+              <div style={{ fontSize: '0.85rem', color: 'rgba(28,11,85,0.65)', lineHeight: '1.8' }}>
+                <strong style={{ color: '#1C0B55' }}>{user.name}</strong><br />
                 {user.email}<br />
-                <span style={{ color: 'rgba(240,237,230,0.4)', fontSize: '0.75rem' }}>
+                <span style={{ color: 'rgba(28,11,85,0.38)', fontSize: '0.75rem' }}>
                   Member since {new Date(user.createdAt).toLocaleDateString()}
                 </span>
               </div>
@@ -977,10 +977,10 @@ function DashboardView({
         <div style={{ maxWidth: '680px', width: '100%', margin: '0 auto', padding: '1.5rem 1rem' }}>
           <div style={{ marginBottom: '1.5rem' }}>
             <div style={{ fontFamily: 'var(--font-comic)', fontSize: '0.85rem', color: 'rgba(255,224,51,0.6)', letterSpacing: '0.1em', marginBottom: '0.3rem' }}>ONBOARDING</div>
-            <div style={{ fontFamily: 'var(--font-comic)', fontSize: '1.5rem', color: '#FFE033', letterSpacing: '0.04em' }}>
+            <div style={{ fontFamily: 'var(--font-comic)', fontSize: '1.5rem', color: '#3D1FA8', letterSpacing: '0.04em' }}>
               Let's set up your AI call centre
             </div>
-            <div style={{ fontSize: '0.83rem', color: 'rgba(240,237,230,0.45)', marginTop: '0.3rem' }}>
+            <div style={{ fontSize: '0.83rem', color: 'rgba(28,11,85,0.42)', marginTop: '0.3rem' }}>
               Welcome, {user.name}. Three quick steps and your AI is answering calls.
             </div>
           </div>
