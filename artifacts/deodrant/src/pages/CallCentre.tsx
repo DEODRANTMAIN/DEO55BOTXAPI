@@ -322,7 +322,7 @@ function IntroView({
               <tr>
                 <th>Metric</th>
                 <th>Human Receptionist</th>
-                <th>AI Call Centre</th>
+                <th>DEODRANT CALL CENTRE</th>
               </tr>
             </thead>
             <tbody>
