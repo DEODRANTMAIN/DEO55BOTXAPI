@@ -61,6 +61,21 @@
 }
 .cc-logout-btn:hover { background: rgba(107, 75, 194, 0.08); }
 
+/* ── Hero button overrides (old yellow/dark palette) ────── */
+.cc-hero .cc-btn--primary {
+  background: #FFE033;
+  color: #0a0a14;
+}
+.cc-hero .cc-btn--primary:hover { background: #f5d400; transform: translateY(-1px); }
+.cc-hero .cc-btn--ghost {
+  border-color: rgba(10, 10, 20, 0.28);
+  color: rgba(10, 10, 20, 0.58);
+}
+.cc-hero .cc-btn--ghost:hover {
+  background: rgba(10, 10, 20, 0.06);
+  color: rgba(10, 10, 20, 0.78);
+}
+
 /* ── Buttons ────────────────────────────────────────────── */
 .cc-btn {
   display: inline-flex;
