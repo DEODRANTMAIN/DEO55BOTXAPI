@@ -375,7 +375,7 @@ function IntroView({
       </div>
 
       {/* Per-call breakdown */}
-      <div style={{ marginBottom: '3rem' }}>
+      <div className="cc-breakdown-section" style={{ marginBottom: '3rem' }}>
         <div className="cc-section-title">PER-CALL COST BREAKDOWN</div>
         <div className="cc-breakdown">
           <div className="cc-breakdown-item">
@@ -388,12 +388,12 @@ function IntroView({
             <div className="cc-breakdown-value">~$0.25</div>
             <div className="cc-breakdown-sub">Audio in + out, paid to OpenAI</div>
           </div>
-          <div className="cc-breakdown-item" style={{ borderColor: 'rgba(107,75,194,0.22)' }}>
+          <div className="cc-breakdown-item" style={{ borderColor: 'rgba(255,224,51,0.35)' }}>
             <div className="cc-breakdown-label">Total per 2-min call</div>
             <div className="cc-breakdown-value">~$0.27</div>
             <div className="cc-breakdown-sub">Your direct API costs</div>
           </div>
-          <div className="cc-breakdown-item" style={{ borderColor: 'rgba(40,144,127,0.22)' }}>
+          <div className="cc-breakdown-item" style={{ borderColor: 'rgba(255,140,66,0.35)' }}>
             <div className="cc-breakdown-label">DEODRANT fee (1,400 calls)</div>
             <div className="cc-breakdown-value">$0.003</div>
             <div className="cc-breakdown-sub">$4.20/mo flat — per-call share</div>
@@ -408,16 +408,16 @@ function IntroView({
             { calls: 1000, api: 270, fee: 4.20, human: 4200 },
           ].map(({ calls, api, fee, human }) => (
             <div key={calls} className="cc-card cc-card--yellow" style={{ textAlign: 'center' }}>
-              <div style={{ fontSize: '0.72rem', color: 'rgba(28,11,85,0.38)', marginBottom: '0.4rem', textTransform: 'uppercase', letterSpacing: '0.08em' }}>
+              <div style={{ fontSize: '0.72rem', color: 'rgba(240,237,230,0.38)', marginBottom: '0.4rem', textTransform: 'uppercase', letterSpacing: '0.08em' }}>
                 {calls} calls / month
               </div>
-              <div style={{ fontFamily: 'var(--font-comic)', fontSize: '1.5rem', color: '#3D1FA8' }}>
+              <div style={{ fontFamily: 'var(--font-comic)', fontSize: '1.5rem', color: '#FFE033' }}>
                 ~${(api + fee).toFixed(0)}/mo
               </div>
-              <div style={{ fontSize: '0.72rem', color: 'rgba(28,11,85,0.38)', marginTop: '0.2rem' }}>
+              <div style={{ fontSize: '0.72rem', color: 'rgba(240,237,230,0.38)', marginTop: '0.2rem' }}>
                 vs ~${human.toLocaleString()}/mo human
               </div>
-              <div style={{ fontSize: '0.7rem', color: '#28907F', marginTop: '0.4rem' }}>
+              <div style={{ fontSize: '0.7rem', color: '#7DD8FF', marginTop: '0.4rem' }}>
                 Save ~${(human - api - fee).toLocaleString(undefined, { maximumFractionDigits: 0 })}/mo
               </div>
             </div>
@@ -426,7 +426,7 @@ function IntroView({
       </div>
 
       {/* How it works */}
-      <div style={{ marginBottom: '3rem' }}>
+      <div className="cc-how-section" style={{ marginBottom: '3rem' }}>
         <div className="cc-section-title">HOW IT WORKS</div>
         <div className="cc-steps">
           {[
@@ -445,16 +445,16 @@ function IntroView({
       </div>
 
       {/* Infrastructure */}
-      <div style={{ marginBottom: '2rem' }}>
+      <div className="cc-infra-section" style={{ marginBottom: '2rem' }}>
         <div className="cc-section-title">THE INFRASTRUCTURE</div>
-        <p style={{ fontSize: '0.85rem', color: 'rgba(28,11,85,0.48)', marginBottom: '1rem', lineHeight: '1.6' }}>
+        <p style={{ fontSize: '0.85rem', color: 'rgba(240,237,230,0.52)', marginBottom: '1rem', lineHeight: '1.6' }}>
           Sign up to each provider below, get your API keys, and enter them in your dashboard. All links go directly to their signup pages.
         </p>
         <div className="cc-infra-grid">
           <div className="cc-infra-card">
             <div className="cc-infra-name">📞 Twilio</div>
             <div className="cc-infra-cost">Phone numbers: ~$1.50/mo · Calls: ~$0.01/min</div>
-            <div style={{ fontSize: '0.75rem', color: 'rgba(28,11,85,0.38)', marginBottom: '0.5rem', lineHeight: '1.5' }}>
+            <div style={{ fontSize: '0.75rem', color: 'rgba(240,237,230,0.42)', marginBottom: '0.5rem', lineHeight: '1.5' }}>
               Handles inbound/outbound calling in 60+ countries. Provision a local number for your business.
             </div>
             <a href="https://www.twilio.com/try-twilio" target="_blank" rel="noopener noreferrer" className="cc-infra-link">
@@ -464,7 +464,7 @@ function IntroView({
           <div className="cc-infra-card">
             <div className="cc-infra-name">🧠 OpenAI</div>
             <div className="cc-infra-cost">Realtime API: ~$0.25 per 2-min call</div>
-            <div style={{ fontSize: '0.75rem', color: 'rgba(28,11,85,0.38)', marginBottom: '0.5rem', lineHeight: '1.5' }}>
+            <div style={{ fontSize: '0.75rem', color: 'rgba(240,237,230,0.42)', marginBottom: '0.5rem', lineHeight: '1.5' }}>
               Powers the AI voice — GPT-4o Realtime processes audio in real time, no transcription lag. Their GPUs, your key.
             </div>
             <a href="https://platform.openai.com/signup" target="_blank" rel="noopener noreferrer" className="cc-infra-link">

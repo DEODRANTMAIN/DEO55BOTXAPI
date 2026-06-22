@@ -684,6 +684,60 @@
 /* ── Divider ────────────────────────────────────────────── */
 .cc-divider { border: none; border-top: 1px solid rgba(107, 75, 194, 0.1); margin: 1.5rem 0; }
 
+/* ── Per-call breakdown section (dark · yellow title · orange values · sky blue savings) */
+.cc-breakdown-section {
+  background: rgba(10, 10, 18, 0.93);
+  border-radius: 12px;
+  padding: 1.5rem;
+  border: 1px solid rgba(255, 224, 51, 0.13);
+}
+.cc-breakdown-section .cc-section-title { color: #FFE033; }
+.cc-breakdown-section .cc-breakdown-item {
+  background: rgba(255, 255, 255, 0.04);
+  border-color: rgba(255, 224, 51, 0.14);
+}
+.cc-breakdown-section .cc-breakdown-label { color: rgba(240, 237, 230, 0.4); }
+.cc-breakdown-section .cc-breakdown-value { color: #FF8C42; }
+.cc-breakdown-section .cc-breakdown-sub { color: rgba(240, 237, 230, 0.3); }
+.cc-breakdown-section .cc-card--yellow {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 224, 51, 0.22);
+}
+
+/* ── How it works section (dark · orange title & step nums · sky blue text) */
+.cc-how-section {
+  background: rgba(10, 10, 18, 0.93);
+  border-radius: 12px;
+  padding: 1.5rem;
+  border: 1px solid rgba(255, 140, 66, 0.13);
+}
+.cc-how-section .cc-section-title { color: #FF8C42; }
+.cc-how-section .cc-step {
+  background: rgba(255, 255, 255, 0.04);
+  border-color: rgba(255, 140, 66, 0.1);
+}
+.cc-how-section .cc-step-num { color: rgba(255, 140, 66, 0.3); }
+.cc-how-section .cc-step-title { color: #7DD8FF; }
+.cc-how-section .cc-step-desc { color: rgba(180, 232, 255, 0.52); }
+
+/* ── Infrastructure section (dark · sky blue title & names · orange links) */
+.cc-infra-section {
+  background: rgba(10, 10, 18, 0.93);
+  border-radius: 12px;
+  padding: 1.5rem;
+  border: 1px solid rgba(125, 216, 255, 0.13);
+}
+.cc-infra-section .cc-section-title { color: #7DD8FF; }
+.cc-infra-section .cc-infra-card {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(125, 216, 255, 0.11);
+}
+.cc-infra-section .cc-infra-name { color: #7DD8FF; }
+.cc-infra-section .cc-infra-cost { color: rgba(240, 237, 230, 0.4); }
+.cc-infra-section .cc-infra-link { color: #FF8C42; opacity: 1; }
+.cc-infra-section .cc-infra-link:hover { color: #FFA05A; text-decoration: underline; }
+.cc-infra-section .cc-referral-note { color: rgba(240, 237, 230, 0.22); }
+
 /* ── GET APIS genie lightbox ────────────────────────────── */
 @keyframes cc-genie-in {
   from { opacity: 0; transform: scale(0.82) translateY(-8px); }
