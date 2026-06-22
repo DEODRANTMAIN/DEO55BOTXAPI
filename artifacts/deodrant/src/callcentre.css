@@ -267,7 +267,27 @@
 .cc-pricing-features li::before { content: '✓'; color: #28907F; flex-shrink: 0; }
 
 /* ── Cost table ─────────────────────────────────────────── */
-.cc-cost-section { margin-bottom: 3rem; }
+.cc-cost-section {
+  margin-bottom: 3rem;
+  background: rgba(10, 10, 18, 0.94);
+  border-radius: 12px;
+  padding: 1.5rem;
+  border: 1px solid rgba(255, 224, 51, 0.14);
+}
+.cc-cost-section .cc-section-title { color: #FFE033; }
+.cc-cost-section .cc-cost-table th {
+  background: rgba(255, 224, 51, 0.1);
+  color: #FFE033;
+  border-bottom-color: rgba(255, 224, 51, 0.22);
+}
+.cc-cost-section .cc-cost-table td {
+  color: rgba(240, 237, 230, 0.6);
+  border-bottom-color: rgba(255, 224, 51, 0.07);
+}
+.cc-cost-section .cc-cost-table td:first-child { color: rgba(240, 237, 230, 0.38); }
+.cc-cost-section .cc-cost-table .cc-highlight { color: #FFE033; font-weight: 600; }
+.cc-cost-section .cc-cost-table .cc-dim { color: rgba(240, 237, 230, 0.3); }
+.cc-cost-section .cc-cost-note { color: rgba(240, 237, 230, 0.28); }
 .cc-cost-table {
   width: 100%;
   border-collapse: collapse;
