@@ -658,3 +658,107 @@
 
 /* ── Divider ────────────────────────────────────────────── */
 .cc-divider { border: none; border-top: 1px solid rgba(107, 75, 194, 0.1); margin: 1.5rem 0; }
+
+/* ── GET APIS genie lightbox ────────────────────────────── */
+@keyframes cc-genie-in {
+  from { opacity: 0; transform: scale(0.82) translateY(-8px); }
+  to   { opacity: 1; transform: scale(1)    translateY(0);    }
+}
+
+.cc-api-genie {
+  background: #FFFFFF;
+  border: 1px solid rgba(107, 75, 194, 0.22);
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 8px 40px rgba(107, 75, 194, 0.18), 0 2px 8px rgba(107, 75, 194, 0.08);
+  width: 500px;
+  max-width: calc(100vw - 2rem);
+  animation: cc-genie-in 0.28s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+  transform-origin: top center;
+}
+
+.cc-api-genie-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.65rem 1.25rem;
+  background: #6B4BC2;
+  color: #FFFFFF;
+  font-family: var(--font-comic);
+  font-size: 1rem;
+  letter-spacing: 0.14em;
+}
+
+.cc-api-genie-close {
+  background: none;
+  border: none;
+  color: rgba(255,255,255,0.7);
+  font-size: 1rem;
+  cursor: pointer;
+  line-height: 1;
+  padding: 0;
+  transition: color 0.12s;
+}
+.cc-api-genie-close:hover { color: #FFFFFF; }
+
+.cc-api-genie-split {
+  display: flex;
+  align-items: stretch;
+}
+
+.cc-api-genie-col {
+  flex: 1;
+  padding: 1.25rem 1.1rem 1.1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.25rem;
+}
+
+.cc-api-genie-divider {
+  width: 1px;
+  background: rgba(107, 75, 194, 0.12);
+  margin: 0.75rem 0;
+  flex-shrink: 0;
+}
+
+.cc-api-genie-logo { font-size: 2rem; margin-bottom: 0.25rem; line-height: 1; }
+
+.cc-api-genie-name {
+  font-family: var(--font-comic);
+  font-size: 1.05rem;
+  color: #3D1FA8;
+  letter-spacing: 0.08em;
+  margin-bottom: 0.2rem;
+}
+
+.cc-api-genie-desc {
+  font-size: 0.76rem;
+  color: rgba(28, 11, 85, 0.55);
+  line-height: 1.55;
+  margin-bottom: 0.35rem;
+}
+
+.cc-api-genie-credit {
+  font-size: 0.72rem;
+  color: #28907F;
+  font-weight: 600;
+}
+
+.cc-api-genie-cost {
+  font-size: 0.7rem;
+  color: rgba(28, 11, 85, 0.38);
+  font-family: monospace;
+  margin-bottom: 0.1rem;
+}
+
+.cc-api-genie-footer {
+  font-size: 0.72rem;
+  color: rgba(28, 11, 85, 0.35);
+  text-align: center;
+  padding: 0.55rem 1rem;
+  border-top: 1px solid rgba(107, 75, 194, 0.08);
+  background: rgba(107, 75, 194, 0.02);
+  line-height: 1.5;
+}

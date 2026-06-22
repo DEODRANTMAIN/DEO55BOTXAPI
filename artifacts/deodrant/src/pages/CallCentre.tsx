@@ -144,6 +144,73 @@ function DeodrantLightbox({ onClose }: { onClose: () => void }) {
   );
 }
 
+// ── ApiGenieLightbox ───────────────────────────────────────────────────────
+function ApiGenieLightbox({ onClose }: { onClose: () => void }) {
+  function openPopup(url: string, name: string) {
+    const isMobile = 'ontouchstart' in window || window.innerWidth < 768;
+    if (isMobile) {
+      window.open(url, '_blank', 'noopener noreferrer');
+    } else {
+      const w = 1100, h = 720;
+      const left = Math.round((window.screen.width - w) / 2);
+      const top = Math.round((window.screen.height - h) / 2);
+      window.open(
+        url, name,
+        `width=${w},height=${h},left=${left},top=${top},toolbar=1,scrollbars=1,status=1,resizable=1`
+      );
+    }
+  }
+
+  return (
+    <div style={{ display: 'flex', justifyContent: 'center', padding: '0.75rem 1rem 0' }}>
+      <div className="cc-api-genie">
+        <div className="cc-api-genie-header">
+          <span>GET APIS</span>
+          <button className="cc-api-genie-close" onClick={onClose}>✕</button>
+        </div>
+        <div className="cc-api-genie-split">
+          <div className="cc-api-genie-col">
+            <div className="cc-api-genie-logo">📞</div>
+            <div className="cc-api-genie-name">TWILIO</div>
+            <div className="cc-api-genie-desc">
+              Phone numbers in 60+ countries. Routes inbound calls to your AI. Required to receive calls.
+            </div>
+            <div className="cc-api-genie-credit">Free $15 credit on signup</div>
+            <div className="cc-api-genie-cost">~$1.50/mo per number · ~$0.02/min</div>
+            <button
+              className="cc-btn cc-btn--primary cc-btn--sm"
+              style={{ marginTop: '0.75rem', width: '100%' }}
+              onClick={() => openPopup('https://www.twilio.com/try-twilio', 'twilio-signup')}
+            >
+              Sign up for Twilio →
+            </button>
+          </div>
+          <div className="cc-api-genie-divider" />
+          <div className="cc-api-genie-col">
+            <div className="cc-api-genie-logo">🧠</div>
+            <div className="cc-api-genie-name">OpenAI</div>
+            <div className="cc-api-genie-desc">
+              GPT-4o Realtime API. Processes audio and speaks to your callers live — the AI brain.
+            </div>
+            <div className="cc-api-genie-credit">Free credits on signup</div>
+            <div className="cc-api-genie-cost">~$0.25 per 2-min call</div>
+            <button
+              className="cc-btn cc-btn--primary cc-btn--sm"
+              style={{ marginTop: '0.75rem', width: '100%' }}
+              onClick={() => openPopup('https://platform.openai.com/signup', 'openai-signup')}
+            >
+              Sign up for OpenAI →
+            </button>
+          </div>
+        </div>
+        <div className="cc-api-genie-footer">
+          ✦ Popups open on their site. Come back here with your API keys once signed up.
+        </div>
+      </div>
+    </div>
+  );
+}
+
 // ── IntroView ──────────────────────────────────────────────────────────────
 function IntroView({
   onGetStarted,
@@ -153,6 +220,7 @@ function IntroView({
   onShowLightbox: () => void;
 }) {
   const [, navigate] = useLocation();
+  const [showApiGenie, setShowApiGenie] = useState(false);
 
   return (
     <div className="cc-intro">
@@ -166,7 +234,7 @@ function IntroView({
           We make it all work together — seamlessly.
         </p>
         <div className="cc-bundle-note">
-          ✦ No GPU costs to us. No markup on API calls. Just $4.20/month to bundle the AIs.
+          ✦ Just $4.20/month with BYO APIs. No added GPU costs. No markup on GPU/API calls.
         </div>
         <div style={{ display: 'flex', gap: '0.75rem', justifyContent: 'center', flexWrap: 'wrap' }}>
           <button className="cc-btn cc-btn--primary" onClick={() => onGetStarted('signup')}>
@@ -176,6 +244,16 @@ function IntroView({
             Sign in
           </button>
         </div>
+        <div style={{ display: 'flex', justifyContent: 'center', marginTop: '0.6rem' }}>
+          <button
+            className="cc-btn cc-btn--ghost cc-btn--sm"
+            style={{ borderStyle: 'dashed', letterSpacing: '0.1em', fontFamily: 'var(--font-comic)' }}
+            onClick={() => setShowApiGenie(v => !v)}
+          >
+            {showApiGenie ? '✕ CLOSE' : 'GET APIS ✦'}
+          </button>
+        </div>
+        {showApiGenie && <ApiGenieLightbox onClose={() => setShowApiGenie(false)} />}
       </div>
 
       {/* Pricing */}
